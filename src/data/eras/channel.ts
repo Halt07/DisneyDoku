@@ -109,7 +109,7 @@ export const channelCharacters: DisneyCharacter[] = [
   { name: 'Dipper Pines', traits: [Era.Channel, Role.Hero, Kind.Human, Special.Siblings, Appearance.Blue, Gender.Male], renown: Renown.Common, movie: 'Gravity Falls' },
   { name: 'Mabel Pines', traits: [Era.Channel, Role.Heroine, Kind.Human, Special.Siblings, Appearance.Pink, Gender.Female], renown: Renown.Common, movie: 'Gravity Falls' },
   { name: 'Grunkle Stan', traits: [Era.Channel, Role.Mentor, Role.Sidekick, Kind.Human, Special.Siblings, Appearance.Black, Gender.Male], renown: Renown.Common, movie: 'Gravity Falls' },
-  { name: 'Bill Cipher', traits: [Era.Channel, Role.Villain, Kind.Magical, Special.Powers, Special.Fly, Appearance.Yellow, Gender.Male], renown: Renown.Common, movie: 'Gravity Falls' },
+  { name: 'Bill Cipher', traits: [Era.Channel, Role.Villain, Kind.Magical, Special.Powers, Special.Fly, Appearance.Yellow, Gender.Male, Special.Dies], renown: Renown.Common, movie: 'Gravity Falls' },
   { name: 'Soos Ramirez', traits: [Era.Channel, Role.Sidekick, Kind.Human, Appearance.Brown, Gender.Male], renown: Renown.Rare, movie: 'Gravity Falls' },
   { name: 'Wendy Corduroy', traits: [Era.Channel, Role.Sidekick, Kind.Human, Special.Siblings, Appearance.Green, Gender.Female], renown: Renown.Rare, movie: 'Gravity Falls' },
 ];

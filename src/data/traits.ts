@@ -82,6 +82,7 @@ export enum Special {
   Siblings = "Has Siblings",
   Sequel = "From a Sequel/Spinoff",
   Reformed = "Reformed",
+  Dies = "Dies",
 }
 
 export const Trait = {
@@ -100,7 +101,7 @@ export const TRAIT_CATEGORIES = {
   role: [Role.Hero, Role.Heroine, Role.Villain, Role.Sidekick, Role.Royalty, Role.Parent, Role.Rich, Role.Mentor],
   type: [Kind.Human, Kind.Near, Kind.Animal, Kind.Magical, Kind.Toy, Kind.Robot, Kind.Monster, Gender.Male, Gender.Female],
   appearance: [Appearance.Blue, Appearance.Red, Appearance.Pink, Appearance.Orange, Appearance.White, Appearance.Black, Appearance.Purple, Appearance.Yellow, Appearance.Brown, Appearance.Green, Appearance.Gray, Appearance.Armor],
-  special: [Special.Musical, Special.Transforms, Special.Tech, Special.Silent,  Special.Powers, Special.Fly, Special.Underwater, Special.Siblings, Special.Sequel, Special.Reformed]
+  special: [Special.Musical, Special.Transforms, Special.Tech, Special.Silent,  Special.Powers, Special.Fly, Special.Underwater, Special.Siblings, Special.Sequel, Special.Reformed, Special.Dies]
 };
 
 export const ALL_TRAITS = [
