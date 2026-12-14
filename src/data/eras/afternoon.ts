@@ -50,7 +50,7 @@ export const afternoonCharacters: DisneyCharacter[] = [
   { name: 'Sir Tuxford', traits: [Era.Afternoon, Role.Sidekick, Role.Mentor, Kind.Human, Gender.Male, Appearance.Armor], renown: Renown.Forgotten, movie: 'Adventures of the Gummi Bears' },
   { name: 'Duke Igthorn', traits: [Era.Afternoon, Role.Villain, Kind.Human, Appearance.Blue, Gender.Male], renown: Renown.Common, movie: 'Adventures of the Gummi Bears' },
   { name: 'Toad Wart(Toadie)', traits: [Era.Afternoon, Role.Villain, Role.Sidekick, Kind.Monster, Appearance.Brown, Gender.Male], renown: Renown.Forgotten, movie: 'Adventures of the Gummi Bears' },
-  { name: 'Winnie the Pooh', traits: [Era.Afternoon, Role.Hero, Kind.Toy, Kind.Animal, Appearance.Red, Gender.Male], renown: Renown.Popular, movie: 'The New Adventures of Winnie the Pooh' },
+  { name: 'Winnie the Pooh', traits: [Era.Afternoon, Role.Hero, Kind.Toy, Kind.Animal, Appearance.Red, Appearance.Yellow, Gender.Male], renown: Renown.Popular, movie: 'The New Adventures of Winnie the Pooh' },
   { name: 'Piglet', traits: [Era.Afternoon, Role.Sidekick, Kind.Toy, Kind.Animal, Appearance.Pink, Gender.Male], renown: Renown.Common, movie: 'The New Adventures of Winnie the Pooh' },
   { name: 'Rabbit', traits: [Era.Afternoon, Role.Sidekick, Role.Mentor, Kind.Animal, Appearance.Green, Appearance.Yellow, Gender.Male], renown: Renown.Rare, movie: 'The New Adventures of Winnie the Pooh' },
   { name: 'Tigger', traits: [Era.Afternoon, Role.Sidekick, Kind.Toy, Kind.Animal, Appearance.Orange, Gender.Male], renown: Renown.Common, movie: 'The New Adventures of Winnie the Pooh' },

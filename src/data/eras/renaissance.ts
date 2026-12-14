@@ -4,7 +4,7 @@ import { DisneyCharacter, Appearance, Era, Gender, Kind, Renown, Role, Special }
 export const renaissanceCharacters: DisneyCharacter[] = [
   { name: 'Ariel', traits: [Era.Renaissance, Special.Silent, Role.Heroine, Role.Parent, Special.Transforms, Kind.Near, Role.Royalty, Special.Musical, Special.Underwater, Appearance.Red, Appearance.Purple, Special.Siblings, Gender.Female], renown: Renown.Popular, movie: 'The Little Mermaid' },
   { name: 'Prince Eric', traits: [Era.Renaissance, Role.Hero, Kind.Human, Role.Royalty, Special.Musical, Appearance.White, Gender.Male, Role.Parent], renown: Renown.Common, movie: 'The Little Mermaid' },
-  { name: 'Ursula', traits: [Era.Renaissance, Role.Villain, Special.Transforms, Kind.Near, Kind.Magical, Special.Underwater, Special.Powers, Special.Siblings, Appearance.Purple, Appearance.Black, Gender.Female], renown: Renown.Popular, movie: 'The Little Mermaid' },
+  { name: 'Ursula', traits: [Era.Renaissance, Role.Villain, Special.Transforms, Kind.Near, Kind.Magical, Special.Underwater, Special.Powers, Special.Siblings, Special.Musical, Appearance.Purple, Appearance.Black, Gender.Female], renown: Renown.Popular, movie: 'The Little Mermaid' },
   { name: 'Flotsam', traits: [Role.Villain, Role.Sidekick, Kind.Animal, Special.Underwater, Appearance.Blue, Gender.Male, Era.Renaissance], renown: Renown.Rare, movie: 'The Little Mermaid' },
   { name: 'Jetsam', traits: [Role.Villain, Role.Sidekick, Kind.Animal, Special.Underwater, Appearance.Blue, Gender.Male, Era.Renaissance], renown: Renown.Rare, movie: 'The Little Mermaid' },
   { name: 'Sebastian', traits: [Era.Renaissance, Role.Sidekick, Role.Mentor, Kind.Animal, Special.Underwater, Special.Musical, Appearance.Red, Gender.Male], renown: Renown.Common, movie: 'The Little Mermaid' },
@@ -81,7 +81,7 @@ export const renaissanceCharacters: DisneyCharacter[] = [
   { name: 'Ling', traits: [Era.Renaissance, Role.Sidekick, Appearance.Armor, Kind.Human, Gender.Male], renown: Renown.Forgotten, movie: 'Mulan' },
   { name: 'Yao', traits: [Era.Renaissance, Role.Sidekick, Appearance.Armor, Kind.Human, Gender.Male], renown: Renown.Forgotten, movie: 'Mulan' },
   { name: 'Shan Yu', traits: [Era.Renaissance, Role.Villain, Kind.Human, Appearance.Gray, Appearance.Black, Gender.Male], renown: Renown.Rare, movie: 'Mulan' },
-  { name: 'Tarzan', traits: [Era.Renaissance, Role.Hero, Kind.Human, Special.Musical, Appearance.Brown, Gender.Male], renown: Renown.Popular, movie: 'Tarzan' },
+  { name: 'Tarzan', traits: [Era.Renaissance, Role.Hero, Kind.Human, Appearance.Brown, Gender.Male], renown: Renown.Popular, movie: 'Tarzan' },
   { name: 'Jane Porter', traits: [Era.Renaissance, Role.Heroine, Role.Mentor, Kind.Human, Special.Musical, Appearance.Yellow, Gender.Female], renown: Renown.Common, movie: 'Tarzan' },
   { name: 'Terk', traits: [Era.Renaissance, Role.Sidekick, Kind.Animal, Appearance.Black, Appearance.Gray, Special.Musical, Gender.Female], renown: Renown.Rare, movie: 'Tarzan' },
   { name: 'Tantor', traits: [Era.Renaissance, Role.Sidekick, Kind.Animal, Appearance.Red, Gender.Male], renown: Renown.Rare, movie: 'Tarzan' },
