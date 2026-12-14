@@ -47,18 +47,39 @@ function getTraitsFromDifferentCategories(count: number): string[] {
   return selectedTraits;
 }
 
-// Check if a puzzle is solvable (all intersections have at least one valid character)
-function isPuzzleSolvable(rowTraits: string[], colTraits: string[]): boolean {
-  for (const rowTrait of rowTraits) {
-    for (const colTrait of colTraits) {
-      const matches = findCharactersByTraits(rowTrait, colTrait);
-      if (matches.length === 0) {
-        return false;
+// Whether each cell can get its own answer, no answer used twice, given each cell's possible
+// answers. It's a bipartite matching (Kuhn's algorithm): each cell takes a free answer, or one
+// another cell can give up for a different answer of its own.
+export function hasDistinctAnswers(options: string[][]): boolean {
+  const cellFor = new Map<string, number>(); // answer -> the cell using it
+  const assign = (cell: number, tried: Set<string>): boolean => {
+    for (const answer of options[cell]) {
+      if (tried.has(answer)) continue;
+      tried.add(answer);
+      const holder = cellFor.get(answer);
+      if (holder === undefined || assign(holder, tried)) {
+        cellFor.set(answer, cell);
+        return true;
       }
     }
-  }
-  return true;
+    return false;
+  };
+  return options.every((_, cell) => assign(cell, new Set()));
 }
+
+// Check if a puzzle is solvable: every cell can be filled, with nine different characters
+export function isPuzzleSolvable(rowTraits: string[], colTraits: string[]): boolean {
+  const options = rowTraits.flatMap((rowTrait) =>
+    colTraits.map((colTrait) => findCharactersByTraits(rowTrait, colTrait).map((c) => c.name)),
+  );
+  return hasDistinctAnswers(options);
+}
+
+// Used if 100 random tries don't find a solvable puzzle
+export const FALLBACK_PUZZLE = {
+  rowTraits: ['Disney Renaissance', 'Pixar', 'Modern Disney'],
+  colTraits: ['Hero', 'Sidekick', 'Animal'],
+};
 
 // Generate a valid puzzle
 export function generatePuzzle(): PuzzleGrid {
@@ -85,8 +106,8 @@ export function generatePuzzle(): PuzzleGrid {
   
   // Fallback to a known good puzzle if generation fails
   return {
-    rowTraits: ['Disney Renaissance', 'Pixar', 'Modern Disney'],
-    colTraits: ['Hero', 'Sidekick', 'Animal'],
+    rowTraits: FALLBACK_PUZZLE.rowTraits,
+    colTraits: FALLBACK_PUZZLE.colTraits,
     puzzleId: Date.now()
   };
 }
@@ -131,7 +152,7 @@ export function formatShareResults(
   }
   
   result += `\nUniqueness: ${100 - avgScore}%`;
-  result += '\n\nPlay at disney-puzzle-unique.deploypad.app';
+  result += '\n\nPlay at halt07.github.io/DisneyDoku';
   
   return result;
 }

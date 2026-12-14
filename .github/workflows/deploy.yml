@@ -37,6 +37,9 @@ jobs:
           cache: "yarn"
       - name: Install dependencies
         run: yarn install --frozen-lockfile
+      - name: Test
+        # Checks the character data and rankings; a failure stops the deploy
+        run: yarn test
       - name: Build
         run: yarn build
       - name: Serve the app for deep links

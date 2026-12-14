@@ -38,7 +38,7 @@ export const classicCharacters: DisneyCharacter[] = [
   { name: 'Flora', traits: [Era.Classic, Role.Sidekick, Role.Mentor, Kind.Magical, Kind.Near, Special.Powers, Appearance.Red, Appearance.Pink, Special.Fly, Gender.Female], renown: Renown.Common, movie: 'Sleeping Beauty' },
   { name: 'Fauna', traits: [Era.Classic, Role.Sidekick, Role.Mentor, Kind.Magical, Kind.Near, Special.Powers, Special.Fly, Gender.Female, Appearance.Green], renown: Renown.Common, movie: 'Sleeping Beauty' },
   { name: 'Merryweather', traits: [Era.Classic, Role.Sidekick, Role.Mentor, Kind.Magical, Kind.Near, Special.Powers, Appearance.Blue, Special.Fly, Gender.Female], renown: Renown.Common, movie: 'Sleeping Beauty' },
-  { name: 'Prince Phillip', traits: [Era.Classic, Appearance.Armor, Role.Rich, Role.Hero, Appearance.Brown, Appearance.Red, Gender.Male], renown: Renown.Rare, movie: 'Sleeping Beauty' },
+  { name: 'Prince Phillip', traits: [Era.Classic, Kind.Human, Role.Royalty, Appearance.Armor, Role.Rich, Role.Hero, Appearance.Brown, Appearance.Red, Gender.Male], renown: Renown.Rare, movie: 'Sleeping Beauty' },
   { name: 'Diablo', traits: [Era.Classic, Role.Villain, Special.Silent, Role.Sidekick, Kind.Animal, Special.Fly, Gender.Male], renown: Renown.Forgotten, movie: 'Sleeping Beauty' },
   { name: 'Alice Liddell', traits: [Era.Classic, Role.Heroine, Kind.Human, Appearance.Blue, Special.Siblings, Gender.Female], renown: Renown.Popular, movie: 'Alice in Wonderland' },
   { name: 'Queen of Hearts', traits: [Era.Classic, Role.Rich, Role.Villain, Kind.Human, Role.Royalty, Appearance.Red, Gender.Female], renown: Renown.Popular, movie: 'Alice in Wonderland' },

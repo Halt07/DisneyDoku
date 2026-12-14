@@ -21,7 +21,7 @@ export const renaissanceCharacters: DisneyCharacter[] = [
   { name: 'Chip Potts', traits: [Era.Renaissance, Role.Sidekick, Kind.Magical, Special.Transforms, Special.Musical, Appearance.White, Gender.Male], renown: Renown.Forgotten, movie: 'Beauty and the Beast' },
   { name: 'Babette', traits: [Era.Renaissance, Role.Sidekick, Special.Transforms, Kind.Magical, Special.Musical, Appearance.White, Appearance.Brown, Gender.Female], renown: Renown.Forgotten, movie: 'Beauty and the Beast' },
   { name: 'Aladdin', traits: [Era.Renaissance, Era.Afternoon, Role.Hero, Kind.Human, Role.Royalty, Special.Musical, Gender.Male], renown: Renown.Popular, movie: 'Aladdin' },
-  { name: 'Jasmine', traits: [Era.Renaissance, Era.Afternoon, Role.Heroine, Kind.Human, Role.Royalty, Role.Rich, Special.Musical, Appearance.Blue, Gender.Female], renown: Renown.Popular, movie: 'Aladdin' },
+  { name: 'Jasmine', traits: [Era.Renaissance, Era.Afternoon, Role.Heroine, Kind.Human, Role.Royalty, Role.Rich, Special.Musical, Special.Transforms, Appearance.Blue, Gender.Female], renown: Renown.Popular, movie: 'Aladdin' },
   { name: 'Sultan', traits: [Era.Renaissance, Era.Afternoon, Role.Sidekick, Kind.Human, Role.Royalty, Role.Rich, Role.Parent, Special.Musical, Appearance.White, Gender.Male], renown: Renown.Rare, movie: 'Aladdin' },
   { name: 'Genie', traits: [Era.Renaissance, Era.Afternoon, Role.Sidekick, Kind.Near, Kind.Magical, Special.Powers, Special.Musical, Appearance.Blue, Special.Fly, Special.Transforms, Appearance.Yellow, Gender.Male], renown: Renown.Popular, movie: 'Aladdin' },
   { name: 'Jafar', traits: [Era.Renaissance, Era.Afternoon, Role.Villain, Kind.Human, Kind.Magical, Special.Powers, Appearance.Red, Gender.Male], renown: Renown.Common, movie: 'Aladdin' },

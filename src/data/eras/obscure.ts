@@ -78,5 +78,6 @@ export const obscureCharacters: DisneyCharacter[] = [
   { name: 'Marahute', traits: [Era.Obscure, Era.Renaissance, Special.Sequel, Role.Sidekick, Special.Silent, Role.Parent, Kind.Animal, Gender.Female, Special.Fly], renown: Renown.Forgotten, movie: 'The Rescuers Down Under' },
   { name: 'Cody', traits: [Era.Obscure, Era.Renaissance, Special.Sequel, Role.Hero, Kind.Human, Gender.Male], renown: Renown.Rare, movie: 'The Rescuers Down Under' },
   { name: 'Krebbs', traits: [Era.Obscure, Era.Renaissance, Special.Sequel, Role.Sidekick, Kind.Animal, Gender.Male], renown: Renown.Forgotten, movie: 'The Rescuers Down Under' },
-  { name: 'Red the Kangaroo', traits: [Era.Obscure, Era.Renaissance, Special.Sequel, Role.Parent, Kind.Animal, Gender.Female], renown: Renown.Forgotten, movie: 'The Rescuers Down Under' },
+  { name: 'Red the Kangaroo', traits: [Era.Obscure, Era.Renaissance, Special.Sequel, Role.Sidekick, Kind.Animal, Gender.Male], renown: Renown.Forgotten, movie: 'The Rescuers Down Under' },
+  { name: 'Faloo', traits: [Era.Obscure, Era.Renaissance, Special.Sequel, Role.Sidekick, Kind.Animal, Gender.Female], renown: Renown.Forgotten, movie: 'The Rescuers Down Under' },
 ];

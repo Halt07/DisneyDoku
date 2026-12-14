@@ -55,8 +55,10 @@ export function generateUniquenessScore(character: DisneyCharacter): number {
   return Math.floor(Math.random() * 45) + 30; // 30-75% (popular)
 }
 
+// Development helpers: call them from the console or a test (see characterDatabase.test.ts).
+
 // Names shared by more than one character, with each one's movie
-function getDuplicateNames(): Record<string, string[]> {
+export function getDuplicateNames(): Record<string, string[]> {
   const byName: Record<string, string[]> = {};
   for (const character of characters) {
     (byName[character.name] ??= []).push(character.movie);
@@ -64,7 +66,7 @@ function getDuplicateNames(): Record<string, string[]> {
   return Object.fromEntries(Object.entries(byName).filter(([, movies]) => movies.length > 1));
 }
 
-function getCharacterCount(): number {
+export function getCharacterCount(): number {
   let total = 0;
 
   characters.forEach(() => total++);
@@ -72,7 +74,7 @@ function getCharacterCount(): number {
   return total;
 }
 
-function getStats(): void {
+export function getStats(): void {
   type TraitStats = {
     total: number;
     byEra: Record<string, number>;
@@ -111,7 +113,7 @@ function getStats(): void {
   );
 }
 
-function getCharactersForTrait(trait: TraitsType): string[] {
+export function getCharactersForTrait(trait: TraitsType): string[] {
   const traitList = [];
   for (const character of characters) {
     const hasTrait = character.traits.some((t) => t === trait);
@@ -122,7 +124,7 @@ function getCharactersForTrait(trait: TraitsType): string[] {
   return traitList;
 }
 
-function getTraitListRange(startId = 0, endId = 5) {
+export function getTraitListRange(startId = 0, endId = 5) {
   let idx = 0;
 
   for (const trait of ALL_TRAITS) {
@@ -133,22 +135,52 @@ function getTraitListRange(startId = 0, endId = 5) {
   }
 }
 
-function verifyTraitRankingsForCharacter(character: DisneyCharacter){
+// The traits whose ranking list leaves this character out
+export function verifyTraitRankingsForCharacter(character: DisneyCharacter, log = true): string[] {
   const missingTraits = []
   for (const trait of character.traits){
-    if(!TRAIT_RANKINGS[trait].characters.some((n) => n === character.name)){
+    if(!TRAIT_RANKINGS[trait]?.characters.some((n) => n === character.name)){
       missingTraits.push(trait)
     }
   }
-  if(missingTraits.length > 0)
+  if(log && missingTraits.length > 0)
     console.log(character.name, "is missing", missingTraits)
+  return missingTraits
 }
 
-function verifyAllCharacterRankings(){
+// Every character a ranking list leaves out, with the traits it's missing from
+export function verifyAllCharacterRankings(log = true): Record<string, string[]> {
+  const missing: Record<string, string[]> = {}
   for (const character of characters){
-    verifyTraitRankingsForCharacter(character)
+    const traits = verifyTraitRankingsForCharacter(character, log)
+    if (traits.length > 0) missing[character.name] = traits
   }
-  console.log("Finished verifying")
+  if (log) console.log("Finished verifying")
+  return missing
+}
+
+// Ranking entries that shouldn't be there: names with no character, or whose character
+// doesn't have that trait
+export function findStaleRankings(log = true): Record<string, string[]> {
+  const stale: Record<string, string[]> = {}
+  for (const [trait, { characters: names }] of Object.entries(TRAIT_RANKINGS)){
+    const expected = new Set(getCharactersForTrait(trait as TraitsType))
+    const extra = names.filter((n) => !expected.has(n))
+    if (extra.length > 0) stale[trait] = extra
+  }
+  if (log && Object.keys(stale).length > 0) console.log("Stale ranking entries", stale)
+  return stale
+}
+
+// Names listed more than once in the same ranking list
+export function findRepeatedRankings(log = true): Record<string, string[]> {
+  const repeated: Record<string, string[]> = {}
+  for (const [trait, { characters: names }] of Object.entries(TRAIT_RANKINGS)){
+    const twice = names.filter((n, i) => names.indexOf(n) !== i)
+    if (twice.length > 0) repeated[trait] = twice
+  }
+  if (log && Object.keys(repeated).length > 0) console.log("Repeated ranking entries", repeated)
+  return repeated
 }
 
 function getCharacterPercentileForTrait(list: string[], character: string, weight: number = 1){
