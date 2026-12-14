@@ -18,7 +18,7 @@ export const renaissanceCharacters: DisneyCharacter[] = [
   { name: 'Lumiere', traits: [Era.Renaissance, Role.Sidekick, Special.Transforms, Kind.Magical, Special.Musical, Appearance.Yellow, Gender.Male], renown: Renown.Common, movie: 'Beauty and the Beast' },
   { name: 'Cogsworth', traits: [Era.Renaissance, Role.Sidekick, Role.Mentor, Special.Transforms, Kind.Magical, Special.Musical, Appearance.Brown, Gender.Male], renown: Renown.Rare, movie: 'Beauty and the Beast' },
   { name: 'Mrs. Potts', traits: [Era.Renaissance, Role.Sidekick, Special.Transforms, Kind.Magical, Special.Musical, Role.Parent, Appearance.White, Gender.Female], renown: Renown.Rare, movie: 'Beauty and the Beast' },
-  { name: 'Chip', traits: [Era.Renaissance, Role.Sidekick, Kind.Magical, Special.Transforms, Special.Musical, Appearance.White, Gender.Male], renown: Renown.Forgotten, movie: 'Beauty and the Beast' },
+  { name: 'Chip Potts', traits: [Era.Renaissance, Role.Sidekick, Kind.Magical, Special.Transforms, Special.Musical, Appearance.White, Gender.Male], renown: Renown.Forgotten, movie: 'Beauty and the Beast' },
   { name: 'Babette', traits: [Era.Renaissance, Role.Sidekick, Special.Transforms, Kind.Magical, Special.Musical, Appearance.White, Appearance.Brown, Gender.Female], renown: Renown.Forgotten, movie: 'Beauty and the Beast' },
   { name: 'Aladdin', traits: [Era.Renaissance, Era.Afternoon, Role.Hero, Kind.Human, Role.Royalty, Special.Musical, Gender.Male], renown: Renown.Popular, movie: 'Aladdin' },
   { name: 'Jasmine', traits: [Era.Renaissance, Era.Afternoon, Role.Heroine, Kind.Human, Role.Royalty, Role.Rich, Special.Musical, Appearance.Blue, Gender.Female], renown: Renown.Popular, movie: 'Aladdin' },

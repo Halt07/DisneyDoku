@@ -80,7 +80,7 @@ export const DisneyGrid: React.FC = () => {
     const rowTrait = puzzle.rowTraits[row];
     const colTrait = puzzle.colTraits[col];
 
-    const isValid = validateCharacter(character.name, rowTrait, colTrait);
+    const isValid = validateCharacter(character, rowTrait, colTrait);
 
     const newCells = [...cells];
     newCells[selectedCell] = {

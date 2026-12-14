@@ -103,7 +103,7 @@ export const CharacterInput: React.FC<CharacterInputProps> = ({
         >
           {results.map((character, index) => (
             <button
-              key={character.name}
+              key={`${character.name}|${character.movie}`}
               onClick={() => handleSelect(character)}
               className={`w-full px-4 py-3 text-left flex items-center gap-3
                          transition-colors duration-150

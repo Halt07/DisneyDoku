@@ -13,15 +13,17 @@ export function findCharactersByTraits(
   );
 }
 
-// Function to validate if a character matches given traits
+// Function to validate if a character matches given traits.
+// Pass the character itself when you have it: some names belong to more than one character
+// (Dash, Red, Chip, Francis, Miguel), and looking one up by name finds only the first.
 export function validateCharacter(
-  characterName: string,
+  characterOrName: DisneyCharacter | string,
   trait1: string,
   trait2: string,
 ): boolean {
-  const character = characters.find(
-    (c) => c.name.toLowerCase() === characterName.toLowerCase(),
-  );
+  const character = typeof characterOrName === 'string'
+    ? characters.find((c) => c.name.toLowerCase() === characterOrName.toLowerCase())
+    : characterOrName;
   if (!character) return false;
   return character.traits.includes(trait1) && character.traits.includes(trait2);
 }
@@ -51,6 +53,15 @@ export function generateUniquenessScore(character: DisneyCharacter): number {
   if (character.renown === Renown.Common)
     return Math.floor(Math.random() * 25) + 20; // 20-45% (25% chance)
   return Math.floor(Math.random() * 45) + 30; // 30-75% (popular)
+}
+
+// Names shared by more than one character, with each one's movie
+function getDuplicateNames(): Record<string, string[]> {
+  const byName: Record<string, string[]> = {};
+  for (const character of characters) {
+    (byName[character.name] ??= []).push(character.movie);
+  }
+  return Object.fromEntries(Object.entries(byName).filter(([, movies]) => movies.length > 1));
 }
 
 function getCharacterCount(): number {
