@@ -37,6 +37,7 @@ export const obscureCharacters: DisneyCharacter[] = [
   { name: 'Louie', traits: [Era.Obscure, Era.Afternoon, Special.Sequel, Role.Sidekick, Gender.Male, Kind.Animal, Appearance.Green], renown: Renown.Forgotten, movie: 'TaleSpin' },
   { name: 'Rebecca Cunningham', traits: [Era.Obscure, Era.Afternoon, Special.Sequel, Role.Heroine, Gender.Female, Kind.Animal, Role.Mentor, Role.Parent, Appearance.Pink, Appearance.Red, Appearance.Purple], renown: Renown.Rare, movie: 'TaleSpin' },
   { name: 'Molly Cunningham', traits: [Era.Obscure, Era.Afternoon, Special.Sequel, Role.Sidekick, Gender.Female, Kind.Animal, Appearance.Pink, Appearance.Blue], renown: Renown.Forgotten, movie: 'TaleSpin' },
+  { name: 'Don Karnage', traits: [Era.Afternoon, Role.Villain, Kind.Animal, Gender.Male], renown: Renown.Rare, movie: 'TaleSpin' },
   { name: 'Maggie', traits: [Era.Obscure, Role.Heroine, Gender.Female, Kind.Animal, Appearance.Brown], renown: Renown.Common, movie: 'Home on the Range' },
   { name: 'Grace', traits: [Era.Obscure, Role.Heroine, Gender.Female, Kind.Animal, Appearance.Yellow], renown: Renown.Common, movie: 'Home on the Range' },
   { name: 'Mrs. Calloway', traits: [Era.Obscure, Role.Sidekick, Gender.Female, Kind.Animal, Appearance.Purple], renown: Renown.Common, movie: 'Home on the Range' },
