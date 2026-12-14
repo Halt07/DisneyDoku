@@ -61,6 +61,7 @@ export const afternoonCharacters: DisneyCharacter[] = [
   { name: 'Roo', traits: [Era.Afternoon, Role.Sidekick, Kind.Toy, Kind.Animal, Appearance.Blue, Gender.Male], renown: Renown.Rare, movie: 'The New Adventures of Winnie the Pooh' },
   { name: 'Heffalump', traits: [Era.Afternoon, Role.Villain, Kind.Toy, Kind.Animal, Appearance.Pink, Appearance.Purple, Gender.Male], renown: Renown.Forgotten, movie: 'The New Adventures of Winnie the Pooh' },
   { name: 'Woosle', traits: [Era.Afternoon, Role.Villain, Kind.Toy, Kind.Animal, Appearance.Black, Gender.Male], renown: Renown.Forgotten, movie: 'The New Adventures of Winnie the Pooh' },
+  { name: 'Christopher Robin', traits: [Era.Afternoon, Role.Hero, Kind.Human, Gender.Male], renown: Renown.Common, movie: 'The New Adventures of Winnie the Pooh' },
   { name: "Duke L'Orange", traits: [Era.Afternoon, Role.Hero, Kind.Animal, Appearance.Black, Appearance.Red, Gender.Male], renown: Renown.Rare, movie: 'Mighty Ducks: The Animated Series' },
   { name: "Wildwing Flashblade", traits: [Era.Afternoon, Role.Hero, Role.Mentor, Special.Siblings, Kind.Animal, Appearance.White, Gender.Male], renown: Renown.Common, movie: 'Mighty Ducks: The Animated Series' },
   { name: "Nosedive Flashblade", traits: [Era.Afternoon, Role.Sidekick, Special.Siblings, Kind.Animal, Appearance.White, Gender.Male], renown: Renown.Common, movie: 'Mighty Ducks: The Animated Series' },

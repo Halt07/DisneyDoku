@@ -18,6 +18,7 @@ export const obscureCharacters: DisneyCharacter[] = [
   { name: 'Lafayette (dog)', traits: [Era.Obscure, Era.Classic, Role.Sidekick, Appearance.Brown, Kind.Animal, Special.Musical, Gender.Male], renown: Renown.Forgotten, movie: 'The Aristocats' },
   { name: 'Napoleon', traits: [Era.Obscure, Era.Classic, Role.Sidekick, Kind.Animal, Appearance.Brown, Special.Musical, Gender.Male], renown: Renown.Forgotten, movie: 'The Aristocats' },
   { name: 'Roquefort the Mouse', traits: [Era.Obscure, Era.Classic, Role.Sidekick, Kind.Animal, Special.Musical, Appearance.Gray, Gender.Male], renown: Renown.Rare, movie: 'The Aristocats' },
+  { name: 'Scat Cat', traits: [Era.Obscure, Era.Classic, Role.Sidekick, Kind.Animal, Special.Musical, Gender.Male], renown: Renown.Rare, movie: 'The Aristocats' },
   { name: 'Kim Possible', traits: [Era.Obscure, Era.Channel, Role.Heroine, Gender.Female, Kind.Human, Special.Tech, Appearance.Green], renown: Renown.Popular, movie: 'Kim Possible' },
   { name: 'Ron Stoppable', traits: [Era.Obscure, Era.Channel, Role.Sidekick, Gender.Male, Kind.Human, Special.Tech, Appearance.Brown], renown: Renown.Common, movie: 'Kim Possible' },
   { name: 'Shego', traits: [Era.Obscure, Era.Channel, Role.Villain, Gender.Female, Kind.Human, Special.Powers, Appearance.Green, Appearance.Black], renown: Renown.Common, movie: 'Kim Possible' },
