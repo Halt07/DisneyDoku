@@ -14,8 +14,9 @@ export function findCharactersByTraits(
 }
 
 // Function to validate if a character matches given traits.
-// Pass the character itself when you have it: some names belong to more than one character
-// (Dash, Red, Chip, Francis, Miguel), and looking one up by name finds only the first.
+// Pass the character itself when you have it. Characters who share a name are told apart by a
+// hidden trailing space ('Red' and 'Red ', 'Francis' and 'Francis ', 'Thumper' and 'Thumper '),
+// which players never notice since the dropdown shows each one's movie.
 export function validateCharacter(
   characterOrName: DisneyCharacter | string,
   trait1: string,

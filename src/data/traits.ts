@@ -53,6 +53,9 @@ export enum Gender {
   Female = "Female",
 }
 
+// The colors a player would name when describing how a character looks: the outfit for a clothed
+// character, the body for one without clothes, and both when each stands out (Dumbo's gray body and
+// yellow hat). A body somewhere between two colors gets the one most people would say.
 export enum Appearance {
   Blue = "Wears Blue",
   Red = "Wears Red",
