@@ -149,7 +149,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="bg-purple-50 p-3 rounded-lg">
               <h4 className="font-semibold text-purple-800 mb-1">Era</h4>
-              <p className="text-sm text-gray-600">Obscure Disney, Classic Disney, Disney Renaissance, Pixar, Disney Channel, Modern Disney</p>
+              <p className="text-sm text-gray-600">Popular Disney, Obscure Disney, Classic Disney, Disney Renaissance, Pixar, Disney Afternoon, Disney Channel Originals, Modern Disney Channel, Disney Junior, Modern Disney</p>
             </div>
             <div className="bg-blue-50 p-3 rounded-lg">
               <h4 className="font-semibold text-blue-800 mb-1">Role</h4>

@@ -8,14 +8,16 @@ interface TraitLabelProps {
 
 export const TraitLabel: React.FC<TraitLabelProps> = ({ trait, orientation }) => {
   // Determine category for color coding
+  // The category lists are typed by their enums (Era[], Role[]...), so widen them to check a plain string
+  const isIn = (list: readonly string[]) => list.includes(trait);
   const getTraitColor = () => {
-    if (TRAIT_CATEGORIES.era.includes(trait)) {
+    if (isIn(TRAIT_CATEGORIES.era)) {
       return 'from-purple-500 to-purple-600';
     }
-    if (TRAIT_CATEGORIES.role.includes(trait)) {
+    if (isIn(TRAIT_CATEGORIES.role)) {
       return 'from-blue-500 to-blue-600';
     }
-    if (TRAIT_CATEGORIES.type.includes(trait)) {
+    if (isIn(TRAIT_CATEGORIES.type)) {
       return 'from-green-500 to-green-600';
     }
     return 'from-yellow-500 to-yellow-600'; // special traits
@@ -28,6 +30,9 @@ export const TraitLabel: React.FC<TraitLabelProps> = ({ trait, orientation }) =>
     if (trait === Trait.Renaissance) return '✨';
     if (trait === Trait.Afternoon) return '🌞';
     if (trait === Trait.Channel) return '📺';
+    if (trait === Trait.ModernChannel) return '📱';
+    if (trait === Trait.Junior) return '🎈';
+    if (trait === Trait.Popular) return '🏆';
     if (trait === Trait.Pixar) return '🎬';
     if (trait === Trait.Modern) return '🌟';
     

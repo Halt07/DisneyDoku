@@ -30,7 +30,7 @@ const AppLayout: React.FC = () => {
                 <svg className="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
-                <span>800+ Characters</span>
+                <span>1000+ Characters</span>
               </div>
               <div className="hidden md:flex items-center gap-2 px-3 py-2 bg-white/10 rounded-lg backdrop-blur-sm">
                 <svg className="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
@@ -166,7 +166,11 @@ const AppLayout: React.FC = () => {
               </div>
               <h4 className="text-lg font-bold text-purple-800 mb-3">Era</h4>
               <ul className="space-y-2 text-gray-600 text-sm">
-              <li className="flex items-center gap-2">
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-purple-400 rounded-full" />
+                  Popular Disney (Fan Favorites)
+                </li>
+                <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-purple-400 rounded-full" />
                   Obscure Disney (Forgotten Gems)
                 </li>
@@ -185,7 +189,15 @@ const AppLayout: React.FC = () => {
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-purple-400 rounded-full" />
-                  Disney Channel Originals(2000+)
+                  Disney Channel Originals (2000-2009)
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-purple-400 rounded-full" />
+                  Modern Disney Channel (2010+)
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-purple-400 rounded-full" />
+                  Disney Junior
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-purple-400 rounded-full" />
@@ -203,7 +215,11 @@ const AppLayout: React.FC = () => {
               <ul className="space-y-2 text-gray-600 text-sm">
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-blue-400 rounded-full" />
-                  Hero / Heroine
+                  Hero
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-blue-400 rounded-full" />
+                  Heroine
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-blue-400 rounded-full" />
@@ -213,7 +229,8 @@ const AppLayout: React.FC = () => {
                   <span className="w-2 h-2 bg-blue-400 rounded-full" />
                   Sidekick
                 </li>
-                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-blue-400 rounded-full" />Royalty / Rich</li>
+                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-blue-400 rounded-full" />Royalty</li>
+                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-blue-400 rounded-full" />Rich</li>
                 <li className="flex items-center gap-2"><span className="w-2 h-2 bg-blue-400 rounded-full" />Parent</li>
               </ul>
             </div>
@@ -239,11 +256,19 @@ const AppLayout: React.FC = () => {
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-green-400 rounded-full" />
-                  Magical / Monster
+                  Magical
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-green-400 rounded-full" />
-                  Toy / Robot
+                  Monster
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-green-400 rounded-full" />
+                  Toy
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-green-400 rounded-full" />
+                  Robot
                 </li>
               </ul>
             </div>
@@ -257,11 +282,19 @@ const AppLayout: React.FC = () => {
               <ul className="space-y-2 text-gray-600 text-sm">
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-yellow-400 rounded-full" />
-                  Musical / Reformed
+                  Musical
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-yellow-400 rounded-full" />
-                  Can Fly / Has Powers
+                  Reformed
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-yellow-400 rounded-full" />
+                  Can Fly
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-yellow-400 rounded-full" />
+                  Has Powers
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-yellow-400 rounded-full" />
@@ -282,6 +315,10 @@ const AppLayout: React.FC = () => {
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-yellow-400 rounded-full" />
                   From a Sequel or Spinoff
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-yellow-400 rounded-full" />
+                  Dies
                 </li>
               </ul>
             </div>

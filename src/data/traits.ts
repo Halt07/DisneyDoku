@@ -19,6 +19,9 @@ export enum Era {
   Obscure = "Obscure Disney",
   Classic = "Classic Disney",
   Channel = "Disney Channel Original",
+  ModernChannel = "Modern Disney Channel",
+  Junior = "Disney Junior",
+  Popular = "Popular Disney",
   Afternoon = "Disney Afternoon",
   Renaissance = "Disney Renaissance",
   Pixar = "Pixar",
@@ -97,7 +100,7 @@ export const Trait = {
 export type TraitsType = (typeof Trait)[keyof typeof Trait];
 
 export const TRAIT_CATEGORIES = {
-  era: [Era.Obscure, Era.Classic, Era.Afternoon, Era.Channel, Era.Renaissance, Era.Pixar, Era.Modern],
+  era: [Era.Popular, Era.Obscure, Era.Classic, Era.Afternoon, Era.Channel, Era.ModernChannel, Era.Junior, Era.Renaissance, Era.Pixar, Era.Modern],
   role: [Role.Hero, Role.Heroine, Role.Villain, Role.Sidekick, Role.Royalty, Role.Parent, Role.Rich, Role.Mentor],
   type: [Kind.Human, Kind.Near, Kind.Animal, Kind.Magical, Kind.Toy, Kind.Robot, Kind.Monster, Gender.Male, Gender.Female],
   appearance: [Appearance.Blue, Appearance.Red, Appearance.Pink, Appearance.Orange, Appearance.White, Appearance.Black, Appearance.Purple, Appearance.Yellow, Appearance.Brown, Appearance.Green, Appearance.Gray, Appearance.Armor],

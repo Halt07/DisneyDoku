@@ -5,6 +5,7 @@ import { classicCharacters } from './classic';
 import { renaissanceCharacters } from './renaissance';
 import { afternoonCharacters } from './afternoon';
 import { channelCharacters } from './channel';
+import { modernChannelCharacters } from './modernChannel';
 import { pixarCharacters } from './pixar';
 import { modernCharacters } from './modern';
 
@@ -14,6 +15,7 @@ export const characters: DisneyCharacter[] = [
   ...renaissanceCharacters,
   ...afternoonCharacters,
   ...channelCharacters,
+  ...modernChannelCharacters,
   ...pixarCharacters,
   ...modernCharacters,
 ];
@@ -24,6 +26,7 @@ export {
   renaissanceCharacters,
   afternoonCharacters,
   channelCharacters,
+  modernChannelCharacters,
   pixarCharacters,
   modernCharacters,
 };
