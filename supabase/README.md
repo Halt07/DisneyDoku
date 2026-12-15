@@ -8,7 +8,8 @@ set up, the leaderboard says it isn't available and the game doesn't offer to su
 1. **Create the project.** Sign in at [supabase.com](https://supabase.com), choose **New project**,
    and pick a name, a database password (you won't need it for the game) and a region near your players.
 2. **Create the table.** In the project, open **SQL Editor**, choose **New query**, paste all of
-   [`schema.sql`](schema.sql) and choose **Run**. It's safe to run again later.
+   [`schema.sql`](schema.sql) and choose **Run**. It's safe to run again later, and running it
+   again is also how an existing project picks up changes to the table (like new columns).
 3. **Copy the address and key.** Under **Project Settings → API Keys** (or **Connect**), copy the
    **Project URL** and the **publishable** key (`sb_publishable_…`). Never use the secret key
    (`sb_secret_…`) here: it bypasses the table's rules.

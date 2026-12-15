@@ -10,8 +10,13 @@ create table if not exists public.leaderboard_scores (
   completed_cells integer not null,
   legendary_count integer not null default 0,
   rare_count integer not null default 0,
+  custom_eras boolean not null default false,  -- the player left some eras out of a random puzzle
   created_at timestamptz not null default now()
 );
+
+-- Columns added since the table was first made (create table above skips an existing table)
+alter table public.leaderboard_scores
+  add column if not exists custom_eras boolean not null default false;
 
 -- Values the game can actually produce. The app's public key can add rows from any browser,
 -- so these keep out impossible scores (they can't stop a plausible fake one).
@@ -49,6 +54,6 @@ create policy "Anyone can add a score"
 
 -- The id and the time come from the database, not from the browser
 revoke insert on public.leaderboard_scores from anon, authenticated;
-grant insert (player_name, uniqueness_score, puzzle_id, completed_cells, legendary_count, rare_count)
+grant insert (player_name, uniqueness_score, puzzle_id, completed_cells, legendary_count, rare_count, custom_eras)
   on public.leaderboard_scores to anon, authenticated;
 grant select on public.leaderboard_scores to anon, authenticated;
