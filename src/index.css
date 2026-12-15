@@ -8,6 +8,9 @@
 
 @layer base {
   :root {
+    /* The game is light only: keep browsers from drawing form fields in their dark style */
+    color-scheme: light;
+
     --background: 210 40% 98%;
     --foreground: 222.2 84% 4.9%;
 

@@ -93,7 +93,7 @@ export const CharacterInput: React.FC<CharacterInputProps> = ({
         onFocus={() => query.length >= 1 && results.length > 0 && setIsOpen(true)}
         disabled={disabled}
         placeholder={placeholder}
-        className="w-full px-4 py-3 text-lg border-2 border-purple-200 rounded-xl 
+        className="w-full px-4 py-3 text-lg bg-white text-gray-900 border-2 border-purple-200 rounded-xl 
                    focus:border-purple-500 focus:ring-2 focus:ring-purple-200 
                    outline-none transition-all duration-200
                    disabled:bg-gray-100 disabled:cursor-not-allowed

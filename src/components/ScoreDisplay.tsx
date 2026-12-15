@@ -11,7 +11,11 @@ export function computeUniquenessScore(validScores: (number | null)[], avgScore:
   const uncommonCount = validScores.filter(s => s > 30 && s <= 45).length;
   const commonCount = validScores.filter(s => s > 45).length;
 
-  const uniquenessScore = validScores.length > 0 ? (100 - avgScore) + (commonCount === 0 ? 3 : 0) + (uncommonCount === 0 ? 1 : 0) : 0;
+  // 100 - the average, plus small bonuses for having no common or uncommon picks. Capped at 100,
+  // which the bonuses could otherwise pass now that the rarest picks score as low as 1
+  const uniquenessScore = validScores.length > 0
+    ? Math.min(100, (100 - avgScore) + (commonCount === 0 ? 3 : 0) + (uncommonCount === 0 ? 1 : 0) - 1)
+    : 0;
 
   return {uniquenessScore, legendaryCount, rareCount, uncommonCount, commonCount}
 }

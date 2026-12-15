@@ -137,7 +137,7 @@ export const SubmitScoreModal: React.FC<SubmitScoreModalProps> = ({
               onChange={(e) => setPlayerName(e.target.value)}
               placeholder="Your name..."
               maxLength={50}
-              className="w-full px-4 py-3 border-2 border-purple-200 rounded-xl 
+              className="w-full px-4 py-3 bg-white text-gray-900 placeholder-gray-400 border-2 border-purple-200 rounded-xl 
                        focus:border-purple-500 focus:ring-2 focus:ring-purple-200 
                        outline-none transition-all duration-200 mb-4"
             />
