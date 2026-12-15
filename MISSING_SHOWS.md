@@ -6,6 +6,8 @@ Lines marked `[x]` get added; `[ ]` lines are left alone. Use `//` for notes (fo
 ## To apply
 
 ## Not chosen yet
+
+- [ ] Phineas and Ferb: Pinky the Chihuahua
 - [ ] Kick Buttowski
 - [ ] Firebuds
 - [ ] Kiff

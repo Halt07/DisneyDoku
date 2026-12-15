@@ -154,7 +154,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
             </div>
             <div className="bg-blue-50 p-3 rounded-lg">
               <h4 className="font-semibold text-blue-800 mb-1">Role</h4>
-              <p className="text-sm text-gray-600">Hero, Heroine, Villain, Sidekick, Royalty, Parent, Rich</p>
+              <p className="text-sm text-gray-600">Hero, Heroine, Villain, Sidekick, Royalty, Parent, Rich, Mentor, Love Interest</p>
             </div>
             <div className="bg-green-50 p-3 rounded-lg">
               <h4 className="font-semibold text-green-800 mb-1">Type</h4>
@@ -162,7 +162,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
             </div>
             <div className="bg-yellow-50 p-3 rounded-lg">
               <h4 className="font-semibold text-yellow-800 mb-1">Special</h4>
-              <p className="text-sm text-gray-600">Musical, Wears a Color, Has Powers, Can Fly, Underwater, Has Siblings</p>
+              <p className="text-sm text-gray-600">Musical, Wears a Color, Wears a Hat, Has Facial Hair, Wields a Weapon, Has Powers, Can Fly, Underwater, Has Siblings</p>
             </div>
           </div>
         </section>

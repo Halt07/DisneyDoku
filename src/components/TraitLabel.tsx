@@ -45,6 +45,7 @@ export const TraitLabel: React.FC<TraitLabelProps> = ({ trait, orientation }) =>
     if (trait === Trait.Parent) return '👨‍👩‍👧';
     if (trait === Trait.Rich) return '💲';
     if (trait === Trait.Mentor) return '🧙🏼‍♂️';
+    if (trait === Trait.LoveInterest) return '💕';
     
     // Type icons.
     if (trait === Trait.Human) return '🧑';
@@ -70,6 +71,9 @@ export const TraitLabel: React.FC<TraitLabelProps> = ({ trait, orientation }) =>
     if (trait === Trait.Black) return '⚫️';
     if (trait === Trait.Gray) return '🔘';
     if (trait === Trait.Armor) return '🛡️';
+    if (trait === Trait.Hat) return '🎩';
+    if (trait === Trait.FacialHair) return '🧔';
+    if (trait === Trait.Weapon) return '⚔️';
     if (trait === Trait.Powers) return '⚡';
     if (trait === Trait.Tech) return '💻';
     if (trait === Trait.Fly) return '🦅';
