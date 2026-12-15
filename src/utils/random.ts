@@ -45,6 +45,12 @@ export function dailySeed(date: Date = new Date()): number {
   return date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
 }
 
+// Whether a puzzle id is a daily seed (a date like 20261214) rather than a random puzzle's
+// timestamp (like 1765700000000), e.g. for a score on the leaderboard
+export function isDailySeed(puzzleId: number): boolean {
+  return Number.isInteger(puzzleId) && puzzleId >= 20000101 && puzzleId <= 99991231;
+}
+
 // The date a daily seed stands for, e.g. 20261214 -> "Dec 14, 2026"
 export function dailySeedLabel(seed: number): string {
   const date = new Date(Math.floor(seed / 10000), Math.floor(seed / 100) % 100 - 1, seed % 100);

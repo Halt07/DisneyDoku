@@ -7,6 +7,7 @@ import { HelpModal } from './HelpModal';
 import { Confetti } from './Confetti';
 import { SubmitScoreModal } from './SubmitScoreModal';
 import { Leaderboard } from './Leaderboard';
+import { EraSettingsModal } from './EraSettingsModal';
 import { 
   DisneyCharacter, 
   validateCharacter, 
@@ -16,6 +17,7 @@ import {
 import { generatePuzzle, PuzzleGrid, formatShareResults } from '../utils/puzzleGenerator';
 import { dailySeed, dailySeedLabel } from '../utils/random';
 import { getDailyResult, saveDailyResult } from '../utils/dailyPuzzle';
+import { ALL_ERAS, getExcludedEras, saveExcludedEras } from '../utils/eraSettings';
 import { supabase } from '../lib/supabase';
 
 interface CellState {
@@ -25,7 +27,9 @@ interface CellState {
 }
 
 export const DisneyGrid: React.FC = () => {
-  const [puzzle, setPuzzle] = useState<PuzzleGrid>(() => generatePuzzle());
+  // Eras the player left out of random puzzles (saved in this browser)
+  const [excludedEras, setExcludedEras] = useState<string[]>(getExcludedEras);
+  const [puzzle, setPuzzle] = useState<PuzzleGrid>(() => generatePuzzle(undefined, excludedEras));
   const [cells, setCells] = useState<CellState[]>(() => 
     Array(9).fill(null).map(() => ({ character: null, isCorrect: null, uniquenessScore: null }))
   );
@@ -39,8 +43,10 @@ export const DisneyGrid: React.FC = () => {
   const [usedCharacters, setUsedCharacters] = useState<Set<string>>(new Set());
   const [incorrectGuesses, setIncorrectGuesses] = useState(0);
   const [showAlreadyPlayed, setShowAlreadyPlayed] = useState(false);
+  const [showEraSettings, setShowEraSettings] = useState(false);
   const maxIncorrect = 9;
   const isDaily = puzzle.seed !== undefined;
+  const isCustom = (puzzle.excludedEras?.length ?? 0) > 0;
 
   const completedCount = cells.filter(c => c.isCorrect === true).length;
   const scores = cells.map(c => c.uniquenessScore);
@@ -132,7 +138,14 @@ export const DisneyGrid: React.FC = () => {
     setHasSubmittedScore(false);
   };
 
-  const handleNewPuzzle = () => startPuzzle(generatePuzzle());
+  const handleNewPuzzle = () => startPuzzle(generatePuzzle(undefined, excludedEras));
+
+  const handleSaveEras = (next: string[]) => {
+    saveExcludedEras(next);
+    setExcludedEras(next);
+    setShowEraSettings(false);
+    startPuzzle(generatePuzzle(undefined, next));
+  };
 
   // Today's puzzle, the same for everyone; only once a day per browser
   const handleDailyPuzzle = () => {
@@ -198,7 +211,14 @@ export const DisneyGrid: React.FC = () => {
         puzzleId={puzzle.puzzleId}
         legendaryCount={legendaryCount}
         rareCount={rareCount}
+        isCustom={isCustom}
         onSubmitSuccess={handleScoreSubmitSuccess}
+      />
+      <EraSettingsModal
+        isOpen={showEraSettings}
+        onClose={() => setShowEraSettings(false)}
+        excludedEras={excludedEras}
+        onSave={handleSaveEras}
       />
       <Leaderboard
         isOpen={showLeaderboard}
@@ -219,6 +239,22 @@ export const DisneyGrid: React.FC = () => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
             New Puzzle
+          </button>
+          <button
+            onClick={() => setShowEraSettings(true)}
+            className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-purple-200 
+                       rounded-xl font-semibold text-purple-700 hover:bg-purple-50 
+                       hover:border-purple-300 transition-all duration-200 shadow-sm"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+            Customize Eras
+            {excludedEras.length > 0 && (
+              <span className="px-2 py-0.5 bg-purple-100 rounded-full text-xs">
+                {ALL_ERAS.length - excludedEras.length}/{ALL_ERAS.length}
+              </span>
+            )}
           </button>
           <button
             onClick={handleDailyPuzzle}
@@ -288,6 +324,14 @@ export const DisneyGrid: React.FC = () => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
+        </div>
+      )}
+
+      {isCustom && (
+        <div className="mb-4 flex justify-center">
+          <span className="px-4 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">
+            Custom eras · {ALL_ERAS.length - puzzle.excludedEras!.length} of {ALL_ERAS.length} included
+          </span>
         </div>
       )}
 

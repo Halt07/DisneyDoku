@@ -11,6 +11,7 @@ interface SubmitScoreModalProps {
   puzzleId: number;
   legendaryCount: number;
   rareCount: number;
+  isCustom: boolean; // the player left some eras out
   onSubmitSuccess: () => void;
 }
 
@@ -21,6 +22,7 @@ export const SubmitScoreModal: React.FC<SubmitScoreModalProps> = ({
   puzzleId,
   legendaryCount,
   rareCount,
+  isCustom,
   onSubmitSuccess
 }) => {
   const [playerName, setPlayerName] = useState('');
@@ -59,7 +61,9 @@ export const SubmitScoreModal: React.FC<SubmitScoreModalProps> = ({
           puzzle_id: puzzleId,
           completed_cells: 9,
           legendary_count: legendaryCount,
-          rare_count: rareCount
+          rare_count: rareCount,
+          // Only sent when true, so normal games can still be saved before the column exists
+          ...(isCustom ? { custom_eras: true } : {}),
         });
 
       if (insertError) {

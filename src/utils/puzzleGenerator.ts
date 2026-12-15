@@ -1,16 +1,22 @@
-import { findCharactersByTraits, TRAIT_CATEGORIES } from '../data/characterDatabase';
+import { characters, DisneyCharacter, Era, findCharactersByTraits, TRAIT_CATEGORIES } from '../data/characterDatabase';
 import { dailySeedLabel, Random, randomFor, shuffle } from './random';
+
+// The eras that are periods of time, rather than Popular or Obscure, which sit on top of them
+export const TIME_ERAS: readonly string[] = TRAIT_CATEGORIES.era.filter((era) => era !== Era.Popular && era !== Era.Obscure);
 
 export interface PuzzleGrid {
   rowTraits: string[];
   colTraits: string[];
   puzzleId: number;
   seed?: number; // set when the puzzle came from a seed, which also seeds its uniqueness scores
+  excludedEras?: string[]; // set when the player left some eras out (random puzzles only)
 }
 
 // Get traits from different categories to ensure variety
-function getTraitsFromDifferentCategories(count: number, random: Random): string[] {
-  const categories = Object.values(TRAIT_CATEGORIES);
+function getTraitsFromDifferentCategories(count: number, random: Random, excludedEras: readonly string[]): string[] {
+  const categories: string[][] = Object.entries(TRAIT_CATEGORIES).map(([name, traits]) =>
+    name === 'era' ? traits.filter((era) => !excludedEras.includes(era)) : traits,
+  );
   const selectedTraits: string[] = [];
   const usedCategories = new Set<number>();
   
@@ -69,11 +75,28 @@ export function hasDistinctAnswers(options: string[][]): boolean {
   return options.every((_, cell) => assign(cell, new Set()));
 }
 
+// The characters a player who left out these eras is expected to know: those with one of their
+// time eras still included (Mickey is Classic and Disney Channel, so he stays without Disney
+// Channel). Popular and Obscure sit on top of a time era, so leaving them out only keeps them off
+// the grid.
+export function charactersInPlay(excludedEras: readonly string[] = []): DisneyCharacter[] {
+  if (excludedEras.length === 0) return characters;
+  return characters.filter((c) => c.traits.some((t) => TIME_ERAS.includes(t) && !excludedEras.includes(t)));
+}
+
 // Check if a puzzle is solvable: every cell has at least minAnswers answers, and the cells can be
-// filled with nine different characters
-export function isPuzzleSolvable(rowTraits: string[], colTraits: string[], minAnswers = 1): boolean {
+// filled with nine different characters. Pass a pool to only count those characters.
+export function isPuzzleSolvable(
+  rowTraits: string[],
+  colTraits: string[],
+  minAnswers = 1,
+  pool?: readonly DisneyCharacter[],
+): boolean {
+  const answersFor = (a: string, b: string) => pool
+    ? pool.filter((c) => c.traits.includes(a) && c.traits.includes(b))
+    : findCharactersByTraits(a, b);
   const options = rowTraits.flatMap((rowTrait) =>
-    colTraits.map((colTrait) => findCharactersByTraits(rowTrait, colTrait).map((c) => c.name)),
+    colTraits.map((colTrait) => answersFor(rowTrait, colTrait).map((c) => c.name)),
   );
   return options.every((answers) => answers.length >= minAnswers) && hasDistinctAnswers(options);
 }
@@ -87,10 +110,21 @@ export const FALLBACK_PUZZLE = {
   colTraits: ['Hero', 'Sidekick', 'Animal'],
 };
 
+// The fallback when some eras are left out: it has no eras in it, so it can't show one of them
+export const ERA_FREE_FALLBACK_PUZZLE = {
+  rowTraits: ['Hero', 'Villain', 'Sidekick'],
+  colTraits: ['Human', 'Animal', 'Male'],
+};
+
 // Generate a valid puzzle. The same seed always gives the same puzzle (for the same character data);
-// without one it's random. For a daily puzzle: generatePuzzle(dailySeed())
-export function generatePuzzle(seed?: number): PuzzleGrid {
+// without one it's random. For a daily puzzle: generatePuzzle(dailySeed()).
+// excludedEras leaves those eras out of the grid, and only counts characters still in play
+// (see charactersInPlay) when checking each cell has answers.
+export function generatePuzzle(seed?: number, excludedEras: readonly string[] = []): PuzzleGrid {
   const random = randomFor(seed);
+  const custom = excludedEras.length > 0;
+  const pool = custom ? charactersInPlay(excludedEras) : undefined;
+  const extra = custom ? { excludedEras: [...excludedEras] } : {};
   const minAnswers = seed === undefined ? 1 : SEEDED_MIN_ANSWERS;
   let attempts = 0;
   const maxAttempts = seed === undefined ? 100 : 500; // the stricter seeded check rejects more grids
@@ -99,27 +133,30 @@ export function generatePuzzle(seed?: number): PuzzleGrid {
     attempts++;
     
     // Get 6 traits (3 for rows, 3 for columns)
-    const allTraits = getTraitsFromDifferentCategories(6, random);
+    const allTraits = getTraitsFromDifferentCategories(6, random, excludedEras);
     const rowTraits = allTraits.slice(0, 3);
     const colTraits = allTraits.slice(3, 6);
     
     // Check if puzzle is solvable
-    if (isPuzzleSolvable(rowTraits, colTraits, minAnswers)) {
+    if (isPuzzleSolvable(rowTraits, colTraits, minAnswers, pool)) {
       return {
         rowTraits,
         colTraits,
         puzzleId: seed ?? Date.now(),
         seed,
+        ...extra,
       };
     }
   }
   
   // Fallback to a known good puzzle if generation fails
+  const fallback = custom ? ERA_FREE_FALLBACK_PUZZLE : FALLBACK_PUZZLE;
   return {
-    rowTraits: FALLBACK_PUZZLE.rowTraits,
-    colTraits: FALLBACK_PUZZLE.colTraits,
+    rowTraits: fallback.rowTraits,
+    colTraits: fallback.colTraits,
     puzzleId: seed ?? Date.now(),
     seed,
+    ...extra,
   };
 }
 
@@ -164,6 +201,7 @@ export function formatShareResults(
   }
   
   result += `\nUniqueness: ${100 - avgScore}%`;
+  if (grid.excludedEras?.length) result += ' (custom eras)';
   result += '\n\nPlay at halt07.github.io/DisneyDoku';
   
   return result;

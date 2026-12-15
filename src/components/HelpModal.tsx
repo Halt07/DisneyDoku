@@ -150,6 +150,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
             <div className="bg-purple-50 p-3 rounded-lg">
               <h4 className="font-semibold text-purple-800 mb-1">Era</h4>
               <p className="text-sm text-gray-600">Popular Disney, Obscure Disney, Classic Disney, Disney Renaissance, Pixar, Disney Afternoon, Disney Channel Originals, Modern Disney Channel, Disney Junior, Modern Disney</p>
+              <p className="text-xs text-gray-500 mt-1">Use Customize Eras to leave out ones you don't know (random puzzles only; the daily always uses all characters).</p>
             </div>
             <div className="bg-blue-50 p-3 rounded-lg">
               <h4 className="font-semibold text-blue-800 mb-1">Role</h4>

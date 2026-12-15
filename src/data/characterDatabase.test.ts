@@ -19,8 +19,18 @@ import {
   validateCharacter,
   verifyAllCharacterRankings,
 } from './characterDatabase';
-import { FALLBACK_PUZZLE, generatePuzzle, hasDistinctAnswers, isPuzzleSolvable, SEEDED_MIN_ANSWERS } from '../utils/puzzleGenerator';
-import { dailySeed, seededRandom, shuffle } from '../utils/random';
+import {
+  charactersInPlay,
+  ERA_FREE_FALLBACK_PUZZLE,
+  FALLBACK_PUZZLE,
+  generatePuzzle,
+  hasDistinctAnswers,
+  isPuzzleSolvable,
+  SEEDED_MIN_ANSWERS,
+  TIME_ERAS,
+} from '../utils/puzzleGenerator';
+import { ALL_ERAS, canExclude, MIN_ERAS } from '../utils/eraSettings';
+import { dailySeed, isDailySeed, seededRandom, shuffle } from '../utils/random';
 
 const ERAS: string[] = TRAIT_CATEGORIES.era;
 const ROLES: string[] = TRAIT_CATEGORIES.role;
@@ -51,6 +61,10 @@ describe('characters', () => {
     expect(offenders((c) => !c.traits.some((t) => ROLES.includes(t)))).toEqual([]);
     expect(offenders((c) => !c.traits.some((t) => KINDS.includes(t)))).toEqual([]);
     expect(offenders((c) => !c.traits.includes('Male') && !c.traits.includes('Female'))).toEqual([]);
+  });
+
+  it('each have a time era, not just Popular or Obscure, which sit on top of one', () => {
+    expect(offenders((c) => !c.traits.some((t) => TIME_ERAS.includes(t)))).toEqual([]);
   });
 
   it('each have a renown and a movie', () => {
@@ -167,11 +181,71 @@ describe('seeded puzzles', () => {
     expect(dailySeed(new Date(2026, 11, 14))).toBe(20261214);
   });
 
+  it("can be told apart from a random puzzle's id", () => {
+    expect(isDailySeed(20261214)).toBe(true);
+    expect(isDailySeed(generatePuzzle().puzzleId)).toBe(false); // a timestamp
+  });
+
   it('shuffle into a reordering of the same items', () => {
     const items = [...Array(20).keys()];
     const shuffled = shuffle(items, seededRandom(7));
     expect([...shuffled].sort((a, b) => a - b)).toEqual(items);
     expect(shuffled).toEqual(shuffle(items, seededRandom(7)));
+  });
+});
+
+describe('puzzles with eras left out', () => {
+  // Every choice a player can make: any set of eras left out, keeping at least MIN_ERAS
+  const choices: string[][] = [];
+  const collect = (from: number, excluded: string[]) => {
+    if (!canExclude(excluded)) return;
+    choices.push(excluded);
+    for (let i = from; i < ALL_ERAS.length; i++) collect(i + 1, [...excluded, ALL_ERAS[i]]);
+  };
+  collect(0, []);
+
+  it(`allow every choice that keeps at least ${MIN_ERAS} eras`, () => {
+    expect(choices.length).toBe(386); // C(10,0) + C(10,1) + ... + C(10,4), with 10 eras
+  });
+
+  it('never show a left-out era, and can be finished with characters still in play', () => {
+    const problems: string[] = [];
+    for (const excluded of choices) {
+      const pool = charactersInPlay(excluded);
+      for (let i = 0; i < 3; i++) {
+        const { rowTraits, colTraits, excludedEras } = generatePuzzle(undefined, excluded);
+        const traits = [...rowTraits, ...colTraits];
+        if (traits.some((t) => excluded.includes(t))) problems.push(`shows a left-out era: ${traits.join(', ')}`);
+        if (!isPuzzleSolvable(rowTraits, colTraits, 1, pool)) problems.push(`unfinishable without ${excluded.join(', ')}`);
+        if (excluded.length > 0 && excludedEras?.length !== excluded.length) problems.push('not marked as custom');
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it('fall back to a puzzle with no eras, which works for every choice', () => {
+    expect([...ERA_FREE_FALLBACK_PUZZLE.rowTraits, ...ERA_FREE_FALLBACK_PUZZLE.colTraits].filter((t) => ALL_ERAS.includes(t))).toEqual([]);
+    const unfinishable = choices.filter((excluded) =>
+      !isPuzzleSolvable(ERA_FREE_FALLBACK_PUZZLE.rowTraits, ERA_FREE_FALLBACK_PUZZLE.colTraits, 1, charactersInPlay(excluded)));
+    expect(unfinishable).toEqual([]);
+  });
+
+  it('keep characters who still have an era in play', () => {
+    const names = charactersInPlay(['Disney Channel Original', 'Modern Disney Channel']).map((c) => c.name);
+    expect(names).toContain('Mickey Mouse'); // also Classic
+    expect(names).not.toContain('Phineas Flynn'); // Popular too, but that doesn't keep him in play
+    expect(names).not.toContain('Penny Proud');
+  });
+
+  it('keep Obscure characters in play with their own eras, even without Obscure', () => {
+    expect(charactersInPlay(['Obscure Disney'])).toHaveLength(characters.length);
+    expect(charactersInPlay(['Popular Disney'])).toHaveLength(characters.length);
+  });
+
+  it("don't change the daily puzzle or an ordinary random one", () => {
+    expect(generatePuzzle(20261214)).toEqual(generatePuzzle(20261214, []));
+    expect(generatePuzzle(20261214).excludedEras).toBeUndefined();
+    expect(generatePuzzle().excludedEras).toBeUndefined();
   });
 });
 

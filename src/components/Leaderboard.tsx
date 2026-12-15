@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { Modal, ModalTitle } from './Modal';
+import { dailySeedLabel, isDailySeed } from '../utils/random';
 
 import { topScore, midScore, bottomScore } from './ScoreDisplay'
 
@@ -11,10 +12,12 @@ interface LeaderboardScore {
   puzzle_id: number;
   legendary_count: number;
   rare_count: number;
+  custom_eras?: boolean; // the player left some eras out
   created_at: string;
 }
 
 type TimePeriod = 'today' | 'week' | 'all';
+type GameType = 'all' | 'normal' | 'custom';
 
 interface LeaderboardProps {
   isOpen: boolean;
@@ -26,13 +29,14 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({ isOpen, onClose, refre
   const [scores, setScores] = useState<LeaderboardScore[]>([]);
   const [loading, setLoading] = useState(true);
   const [timePeriod, setTimePeriod] = useState<TimePeriod>('all');
+  const [gameType, setGameType] = useState<GameType>('all');
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (isOpen) {
       fetchScores();
     }
-  }, [isOpen, timePeriod, refreshTrigger]);
+  }, [isOpen, timePeriod, gameType, refreshTrigger]);
 
   const fetchScores = async () => {
     setLoading(true);
@@ -61,6 +65,8 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({ isOpen, onClose, refre
         weekAgo.setDate(weekAgo.getDate() - 7);
         query = query.gte('created_at', weekAgo.toISOString());
       }
+
+      if (gameType !== 'all') query = query.eq('custom_eras', gameType === 'custom');
 
       const { data, error: fetchError } = await query;
 
@@ -155,6 +161,28 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({ isOpen, onClose, refre
         ))}
       </div>
 
+      {/* Game Type Filter */}
+      <div className="flex justify-center gap-2 py-2 border-b border-gray-200" role="group" aria-label="Game type">
+        {[
+          { key: 'all', label: 'All Games' },
+          { key: 'normal', label: 'Normal' },
+          { key: 'custom', label: 'Custom Eras' }
+        ].map((type) => (
+          <button
+            key={type.key}
+            onClick={() => setGameType(type.key as GameType)}
+            aria-pressed={gameType === type.key}
+            className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors
+              ${gameType === type.key
+                ? 'bg-purple-600 text-white'
+                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              }`}
+          >
+            {type.label}
+          </button>
+        ))}
+      </div>
+
       {/* Content */}
       <div className="flex-1 overflow-y-auto p-4">
         {loading ? (
@@ -216,6 +244,11 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({ isOpen, onClose, refre
                   </div>
                   <div className="flex items-center gap-2 text-xs text-gray-500">
                     <span>{formatDate(score.created_at)}</span>
+                    {score.custom_eras && (
+                      <span className="px-1.5 py-0.5 bg-gray-200 text-gray-700 rounded" title="Played with some eras left out">
+                        Custom
+                      </span>
+                    )}
                     {score.legendary_count > 0 && (
                       <span className="px-1.5 py-0.5 bg-purple-100 text-purple-600 rounded">
                         {score.legendary_count} Legendary
@@ -231,7 +264,19 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({ isOpen, onClose, refre
 
                 {/* Score */}
                 <div className="flex-shrink-0 text-right">
-                  <div className={`text-2xl font-bold ${getScoreColor(score.uniqueness_score)}`}>
+                  <div className={`flex items-center justify-end gap-1.5 text-2xl font-bold ${getScoreColor(score.uniqueness_score)}`}>
+                    {isDailySeed(score.puzzle_id) && (
+                      <span
+                        className="text-pink-500"
+                        role="img"
+                        aria-label={`Daily puzzle, ${dailySeedLabel(score.puzzle_id)}`}
+                        title={`Daily puzzle · ${dailySeedLabel(score.puzzle_id)}`}
+                      >
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                      </span>
+                    )}
                     {score.uniqueness_score}%
                   </div>
                   <div className="text-xs text-gray-400">uniqueness</div>
