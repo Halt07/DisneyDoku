@@ -2,6 +2,7 @@
 import { ALL_TRAITS, DisneyCharacter, Era, Renown, TRAIT_CATEGORIES, TraitsType } from './traits';
 import { characters } from './eras';
 import { TRAIT_RANKINGS } from './traitRankings';
+import { hashSeed, randomFor } from '../utils/random';
 
 // Function to find characters matching specific traits
 export function findCharactersByTraits(
@@ -189,11 +190,13 @@ function getCharacterPercentileForTrait(list: string[], character: string, weigh
   return ((list.indexOf(character) + 1) / lowRangeLength) * weight
 }
 
-export function getUniquenessScore(characterName: string, trait1: string, trait2: string,): number{
+// With a seed (a seeded puzzle's), the small random spread is the same for everyone who gives this answer
+export function getUniquenessScore(characterName: string, trait1: string, trait2: string, seed?: number): number{
+  const random = randomFor(seed === undefined ? undefined : hashSeed(`${seed}|${characterName}|${trait1}|${trait2}`))
   const one = getCharacterPercentileForTrait(TRAIT_RANKINGS[trait1].characters, characterName, TRAIT_RANKINGS[trait1].weight)
   const two = getCharacterPercentileForTrait(TRAIT_RANKINGS[trait2].characters, characterName, TRAIT_RANKINGS[trait2].weight)
   const base = Math.floor(Math.min(one, two) * 75) +1
   if(base < 3)
-    return base + Math.floor(Math.random() * 5)
-  return base + Math.floor(Math.random() * 5) - 2
+    return base + Math.floor(random() * 5)
+  return base + Math.floor(random() * 5) - 2
   }

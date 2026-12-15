@@ -19,7 +19,8 @@ import {
   validateCharacter,
   verifyAllCharacterRankings,
 } from './characterDatabase';
-import { FALLBACK_PUZZLE, generatePuzzle, hasDistinctAnswers, isPuzzleSolvable } from '../utils/puzzleGenerator';
+import { FALLBACK_PUZZLE, generatePuzzle, hasDistinctAnswers, isPuzzleSolvable, SEEDED_MIN_ANSWERS } from '../utils/puzzleGenerator';
+import { dailySeed, seededRandom, shuffle } from '../utils/random';
 
 const ERAS: string[] = TRAIT_CATEGORIES.era;
 const ROLES: string[] = TRAIT_CATEGORIES.role;
@@ -126,8 +127,8 @@ describe('puzzles', () => {
     expect(unfinishable).toEqual([]);
   });
 
-  it('fall back to a puzzle that can be finished', () => {
-    expect(isPuzzleSolvable(FALLBACK_PUZZLE.rowTraits, FALLBACK_PUZZLE.colTraits)).toBe(true);
+  it('fall back to a puzzle that can be finished, even as a seeded puzzle', () => {
+    expect(isPuzzleSolvable(FALLBACK_PUZZLE.rowTraits, FALLBACK_PUZZLE.colTraits, SEEDED_MIN_ANSWERS)).toBe(true);
   });
 
   it('only use known traits', () => {
@@ -135,6 +136,42 @@ describe('puzzles', () => {
       const { rowTraits, colTraits } = generatePuzzle();
       expect([...rowTraits, ...colTraits].filter((t) => !KNOWN_TRAITS.has(t))).toEqual([]);
     }
+  });
+});
+
+describe('seeded puzzles', () => {
+  it('are the same every time for the same seed', () => {
+    for (const seed of [1, 42, 20261214]) {
+      expect(generatePuzzle(seed)).toEqual(generatePuzzle(seed));
+    }
+  });
+
+  it('differ between seeds', () => {
+    const grids = new Set([1, 2, 3, 4, 5, 6, 7, 8].map((seed) => JSON.stringify(generatePuzzle(seed))));
+    expect(grids.size).toBeGreaterThan(1);
+  });
+
+  it(`can be finished, with at least ${SEEDED_MIN_ANSWERS} answers in every cell`, () => {
+    for (let seed = 20260101; seed < 20260101 + 200; seed++) {
+      const { rowTraits, colTraits } = generatePuzzle(seed);
+      expect(isPuzzleSolvable(rowTraits, colTraits, SEEDED_MIN_ANSWERS)).toBe(true);
+    }
+  });
+
+  it('give the same uniqueness score for the same answer', () => {
+    const score = () => getUniquenessScore('Mufasa', 'Dies', 'Parent', 20261214);
+    expect(new Set([score(), score(), score()]).size).toBe(1);
+  });
+
+  it('use the local date for the daily seed', () => {
+    expect(dailySeed(new Date(2026, 11, 14))).toBe(20261214);
+  });
+
+  it('shuffle into a reordering of the same items', () => {
+    const items = [...Array(20).keys()];
+    const shuffled = shuffle(items, seededRandom(7));
+    expect([...shuffled].sort((a, b) => a - b)).toEqual(items);
+    expect(shuffled).toEqual(shuffle(items, seededRandom(7)));
   });
 });
 

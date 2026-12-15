@@ -14,6 +14,8 @@ import {
   findCharactersByTraits 
 } from '../data/characterDatabase';
 import { generatePuzzle, PuzzleGrid, formatShareResults } from '../utils/puzzleGenerator';
+import { dailySeed, dailySeedLabel } from '../utils/random';
+import { getDailyResult, saveDailyResult } from '../utils/dailyPuzzle';
 
 interface CellState {
   character: DisneyCharacter | null;
@@ -35,7 +37,9 @@ export const DisneyGrid: React.FC = () => {
   const [leaderboardRefresh, setLeaderboardRefresh] = useState(0);
   const [usedCharacters, setUsedCharacters] = useState<Set<string>>(new Set());
   const [incorrectGuesses, setIncorrectGuesses] = useState(0);
+  const [showAlreadyPlayed, setShowAlreadyPlayed] = useState(false);
   const maxIncorrect = 9;
+  const isDaily = puzzle.seed !== undefined;
 
   const completedCount = cells.filter(c => c.isCorrect === true).length;
   const scores = cells.map(c => c.uniquenessScore);
@@ -47,6 +51,13 @@ export const DisneyGrid: React.FC = () => {
   const totalScore = validScores.reduce((sum, s) => sum + s, 0);
   const avgScore = validScores.length > 0 ? Math.round(totalScore / validScores.length) : 0;
   const {uniquenessScore, legendaryCount, rareCount, uncommonCount, commonCount} = computeUniquenessScore(validScores, avgScore)
+
+  // Lock today's daily puzzle in this browser once it's won or lost
+  useEffect(() => {
+    if (puzzle.seed !== undefined && (isGameComplete || isGameOver)) {
+      saveDailyResult(puzzle.seed, isGameComplete ? 'won' : 'failed');
+    }
+  }, [puzzle.seed, isGameComplete, isGameOver]);
 
   // Trigger confetti and show submit modal on completion
   useEffect(() => {
@@ -86,7 +97,7 @@ export const DisneyGrid: React.FC = () => {
     newCells[selectedCell] = {
       character,
       isCorrect: isValid,
-      uniquenessScore: isValid ? getUniquenessScore(character.name, rowTrait, colTrait) : null
+      uniquenessScore: isValid ? getUniquenessScore(character.name, rowTrait, colTrait, puzzle.seed) : null
     };
     setCells(newCells);
 
@@ -109,14 +120,27 @@ export const DisneyGrid: React.FC = () => {
     setSelectedCell(null);
   }, [selectedCell, puzzle, cells, usedCharacters, isGameOver]);
 
-  const handleNewPuzzle = () => {
-    setPuzzle(generatePuzzle());
+  const startPuzzle = (next: PuzzleGrid) => {
+    setPuzzle(next);
+    setShowAlreadyPlayed(false);
     setCells(Array(9).fill(null).map(() => ({ character: null, isCorrect: null, uniquenessScore: null })));
     setSelectedCell(null);
     setUsedCharacters(new Set());
     setIncorrectGuesses(0);
     setShowConfetti(false);
     setHasSubmittedScore(false);
+  };
+
+  const handleNewPuzzle = () => startPuzzle(generatePuzzle());
+
+  // Today's puzzle, the same for everyone; only once a day per browser
+  const handleDailyPuzzle = () => {
+    const seed = dailySeed();
+    if (getDailyResult(seed) !== null) {
+      setShowAlreadyPlayed(true);
+      return;
+    }
+    if (puzzle.seed !== seed) startPuzzle(generatePuzzle(seed));
   };
 
   const handleShare = async () => {
@@ -196,6 +220,17 @@ export const DisneyGrid: React.FC = () => {
             New Puzzle
           </button>
           <button
+            onClick={handleDailyPuzzle}
+            className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-pink-200 
+                       rounded-xl font-semibold text-pink-700 hover:bg-pink-50 
+                       hover:border-pink-300 transition-all duration-200 shadow-sm"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Daily Puzzle
+          </button>
+          <button
             onClick={() => setShowHelp(true)}
             className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-blue-200 
                        rounded-xl font-semibold text-blue-700 hover:bg-blue-50 
@@ -236,6 +271,32 @@ export const DisneyGrid: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Shown instead of reopening a daily puzzle that's already been finished */}
+      {showAlreadyPlayed && (
+        <div role="status" className="mb-6 flex items-center justify-between gap-4 p-4 bg-pink-50 border-2 border-pink-200 rounded-2xl">
+          <p className="text-pink-800 font-medium">
+            You already played today's game. Come back tomorrow for the next one.
+          </p>
+          <button
+            onClick={() => setShowAlreadyPlayed(false)}
+            aria-label="Dismiss"
+            className="shrink-0 p-1 rounded-lg text-pink-600 hover:bg-pink-100 transition-colors"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      )}
+
+      {isDaily && (
+        <div className="mb-4 flex justify-center">
+          <span className="px-4 py-1 bg-pink-100 text-pink-700 rounded-full text-sm font-semibold">
+            Daily Puzzle · {dailySeedLabel(puzzle.seed!)}
+          </span>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Main Grid Section */}
@@ -315,19 +376,28 @@ export const DisneyGrid: React.FC = () => {
             <div className="mt-6 p-6 bg-red-50 border-2 border-red-200 rounded-2xl text-center">
               <div className="text-3xl mb-2">😢</div>
               <h3 className="text-xl font-bold text-red-800 mb-2">Game Over!</h3>
-              <p className="text-red-600 mb-4">You've used all your guesses. Better luck next time!</p>
+              <p className="text-red-600 mb-4">
+                {isDaily
+                  ? "You've used all your guesses. Come back tomorrow for the next daily puzzle!"
+                  : "You've used all your guesses. Better luck next time!"}
+              </p>
               <button
                 onClick={handleNewPuzzle}
                 className="px-6 py-3 bg-gradient-to-r from-red-500 to-red-600 text-white 
                            font-bold rounded-xl hover:from-red-600 hover:to-red-700 
                            transition-all duration-200 shadow-lg"
               >
-                Try Again
+                {isDaily ? 'Play a Random Puzzle' : 'Try Again'}
               </button>
             </div>
           )}
 
           {/* Action Buttons (visible when complete) */}
+          {isGameComplete && isDaily && (
+            <p className="mt-6 text-center text-pink-700 font-medium">
+              That's today's daily puzzle done. Come back tomorrow for the next one!
+            </p>
+          )}
           {isGameComplete && (
             <div className="mt-6 flex flex-wrap justify-center gap-4">
               {!hasSubmittedScore && (

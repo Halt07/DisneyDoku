@@ -1,25 +1,27 @@
 import { findCharactersByTraits, TRAIT_CATEGORIES } from '../data/characterDatabase';
+import { dailySeedLabel, Random, randomFor, shuffle } from './random';
 
 export interface PuzzleGrid {
   rowTraits: string[];
   colTraits: string[];
   puzzleId: number;
+  seed?: number; // set when the puzzle came from a seed, which also seeds its uniqueness scores
 }
 
 // Get traits from different categories to ensure variety
-function getTraitsFromDifferentCategories(count: number): string[] {
+function getTraitsFromDifferentCategories(count: number, random: Random): string[] {
   const categories = Object.values(TRAIT_CATEGORIES);
   const selectedTraits: string[] = [];
   const usedCategories = new Set<number>();
   
   // First, try to get one trait from each category
-  const shuffledCategoryIndices = [...Array(categories.length).keys()].sort(() => Math.random() - 0.5);
+  const shuffledCategoryIndices = shuffle([...Array(categories.length).keys()], random);
   
   for (const catIndex of shuffledCategoryIndices) {
     if (selectedTraits.length >= count) break;
     
     const category = categories[catIndex];
-    const shuffledTraits = [...category].sort(() => Math.random() - 0.5);
+    const shuffledTraits = shuffle<string>(category, random);
     
     for (const trait of shuffledTraits) {
       if (!selectedTraits.includes(trait)) {
@@ -32,9 +34,9 @@ function getTraitsFromDifferentCategories(count: number): string[] {
   
   // If we still need more traits, add from any category
   while (selectedTraits.length < count) {
-    const randomCatIndex = Math.floor(Math.random() * categories.length);
+    const randomCatIndex = Math.floor(random() * categories.length);
     const category = categories[randomCatIndex];
-    const shuffledTraits = [...category].sort(() => Math.random() - 0.5);
+    const shuffledTraits = shuffle<string>(category, random);
     
     for (const trait of shuffledTraits) {
       if (!selectedTraits.includes(trait)) {
@@ -67,39 +69,47 @@ export function hasDistinctAnswers(options: string[][]): boolean {
   return options.every((_, cell) => assign(cell, new Set()));
 }
 
-// Check if a puzzle is solvable: every cell can be filled, with nine different characters
-export function isPuzzleSolvable(rowTraits: string[], colTraits: string[]): boolean {
+// Check if a puzzle is solvable: every cell has at least minAnswers answers, and the cells can be
+// filled with nine different characters
+export function isPuzzleSolvable(rowTraits: string[], colTraits: string[], minAnswers = 1): boolean {
   const options = rowTraits.flatMap((rowTrait) =>
     colTraits.map((colTrait) => findCharactersByTraits(rowTrait, colTrait).map((c) => c.name)),
   );
-  return hasDistinctAnswers(options);
+  return options.every((answers) => answers.length >= minAnswers) && hasDistinctAnswers(options);
 }
 
-// Used if 100 random tries don't find a solvable puzzle
+// Seeded (daily) puzzles are shared by everyone and played once, so none of their cells is that narrow
+export const SEEDED_MIN_ANSWERS = 5;
+
+// Used if no try finds a solvable puzzle
 export const FALLBACK_PUZZLE = {
   rowTraits: ['Disney Renaissance', 'Pixar', 'Modern Disney'],
   colTraits: ['Hero', 'Sidekick', 'Animal'],
 };
 
-// Generate a valid puzzle
-export function generatePuzzle(): PuzzleGrid {
+// Generate a valid puzzle. The same seed always gives the same puzzle (for the same character data);
+// without one it's random. For a daily puzzle: generatePuzzle(dailySeed())
+export function generatePuzzle(seed?: number): PuzzleGrid {
+  const random = randomFor(seed);
+  const minAnswers = seed === undefined ? 1 : SEEDED_MIN_ANSWERS;
   let attempts = 0;
-  const maxAttempts = 100;
+  const maxAttempts = seed === undefined ? 100 : 500; // the stricter seeded check rejects more grids
   
   while (attempts < maxAttempts) {
     attempts++;
     
     // Get 6 traits (3 for rows, 3 for columns)
-    const allTraits = getTraitsFromDifferentCategories(6);
+    const allTraits = getTraitsFromDifferentCategories(6, random);
     const rowTraits = allTraits.slice(0, 3);
     const colTraits = allTraits.slice(3, 6);
     
     // Check if puzzle is solvable
-    if (isPuzzleSolvable(rowTraits, colTraits)) {
+    if (isPuzzleSolvable(rowTraits, colTraits, minAnswers)) {
       return {
         rowTraits,
         colTraits,
-        puzzleId: Date.now()
+        puzzleId: seed ?? Date.now(),
+        seed,
       };
     }
   }
@@ -108,7 +118,8 @@ export function generatePuzzle(): PuzzleGrid {
   return {
     rowTraits: FALLBACK_PUZZLE.rowTraits,
     colTraits: FALLBACK_PUZZLE.colTraits,
-    puzzleId: Date.now()
+    puzzleId: seed ?? Date.now(),
+    seed,
   };
 }
 
@@ -129,7 +140,8 @@ export function formatShareResults(
   const totalScore = scores.reduce((sum, s) => sum + (s || 0), 0);
   const avgScore = Math.round(totalScore / 9);
   
-  let result = `🏰 Disney Doku #${grid.puzzleId % 10000}\n\n`;
+  const title = grid.seed !== undefined ? `Daily ${dailySeedLabel(grid.seed)}` : `#${grid.puzzleId % 10000}`;
+  let result = `🏰 Disney Doku ${title}\n\n`;
   
   for (let row = 0; row < 3; row++) {
     let rowEmojis = '';
