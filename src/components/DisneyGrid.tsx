@@ -317,6 +317,7 @@ export const DisneyGrid: React.FC = () => {
                   <span className="text-gray-400">({hint?.possibleCount} possible)</span>
                 </div>
                 <CharacterInput
+                  key={selectedCell}
                   onSelect={handleCharacterSelect}
                   disabled={isGameOver}
                   placeholder="Start typing a Disney character name..."

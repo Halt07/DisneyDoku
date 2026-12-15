@@ -19,6 +19,11 @@ export const CharacterInput: React.FC<CharacterInputProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  // Ready to type as soon as it appears (the grid remounts it for each cell it selects)
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
   useEffect(() => {
     if (query.length >= 1) {
       const matches = searchCharacters(query);
