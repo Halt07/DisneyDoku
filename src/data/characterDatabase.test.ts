@@ -12,7 +12,6 @@ import {
   getDuplicateNames,
   getUniquenessScore,
   Kind,
-  Renown,
   searchCharacters,
   TRAIT_CATEGORIES,
   TRAIT_RANKINGS,
@@ -67,9 +66,7 @@ describe('characters', () => {
     expect(offenders((c) => !c.traits.some((t) => TIME_ERAS.includes(t)))).toEqual([]);
   });
 
-  it('each have a renown and a movie', () => {
-    const renowns: string[] = Object.values(Renown);
-    expect(offenders((c) => !renowns.includes(c.renown))).toEqual([]);
+  it('each have a movie', () => {
     expect(offenders((c) => !c.movie.trim())).toEqual([]);
   });
 

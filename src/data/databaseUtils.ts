@@ -1,5 +1,5 @@
 // Looking up characters, scoring them, and development helpers for checking the data
-import { ALL_TRAITS, DisneyCharacter, Era, Renown, TRAIT_CATEGORIES, TraitsType } from './traits';
+import { ALL_TRAITS, DisneyCharacter, Era, TRAIT_CATEGORIES, TraitsType } from './traits';
 import { characters } from './eras';
 import { TRAIT_RANKINGS } from './traitRankings';
 import { hashSeed, randomFor } from '../utils/random';
@@ -42,19 +42,6 @@ export function searchCharacters(query: string): DisneyCharacter[] {
   return characters
     .filter((c) => c.name.toLowerCase().includes(lowerQuery))
     .slice(0, 10);
-}
-
-// Generate random uniqueness score (simulated)
-export function generateUniquenessScore(character: DisneyCharacter): number {
-  // Weighted towards lower percentages for more "rare" feeling
-  const rand = Math.random();
-  if (character.renown === Renown.Forgotten)
-    return Math.floor(Math.random() * 15) + 1; // 1-15% (30% chance)
-  if (character.renown === Renown.Rare)
-    return Math.floor(Math.random() * 15) + 10; // 10-25% (30% chance)
-  if (character.renown === Renown.Common)
-    return Math.floor(Math.random() * 25) + 20; // 20-45% (25% chance)
-  return Math.floor(Math.random() * 45) + 30; // 30-75% (popular)
 }
 
 // Development helpers: call them from the console or a test (see characterDatabase.test.ts).

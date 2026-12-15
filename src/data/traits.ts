@@ -1,19 +1,12 @@
 // The traits a character can have (Era, Role, Kind, Gender, Appearance, Special),
-// how they're grouped into categories, and how well known a character is (Renown)
+// and how they're grouped into categories
 
 export interface DisneyCharacter {
   name: string;
   traits: string[];
-  renown: string;
   movie: string;
 }
 
-export enum Renown {
-  Forgotten = "Forgotten",
-  Rare = "Rare",
-  Common = "Common",
-  Popular = "Popular",
-}
 
 export enum Era {
   Obscure = "Obscure Disney",
@@ -28,7 +21,6 @@ export enum Era {
   Modern = "Modern Disney",
 }
 //Consider splitting Modern into Post-Renaissance(2000-2008) and Revival Era(2009+)
-//Consider adding Disney TVA(2010-present)
 
 export enum Role {
   Hero = "Hero",
