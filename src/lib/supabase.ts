@@ -1,10 +1,11 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
+// The leaderboard's database. Its address and publishable key come from the environment:
+// .env.local when running locally, and the repository's Actions variables when GitHub builds the site
+// (see supabase/README.md). The publishable key is meant to be public: the table's rules decide what it can do.
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
-// Initialize database client
-const supabaseUrl = 'https://avmcpcplbnlrvqfevjss.databasepad.com';
-const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRkZTRiNTcxLTA0OTgtNDdjMy1iNTJmLWEzMzg5NjE2ZDU5MSJ9.eyJwcm9qZWN0SWQiOiJhdm1jcGNwbGJubHJ2cWZldmpzcyIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzY5NTY0NTcxLCJleHAiOjIwODQ5MjQ1NzEsImlzcyI6ImZhbW91cy5kYXRhYmFzZXBhZCIsImF1ZCI6ImZhbW91cy5jbGllbnRzIn0.Ujj89AUVwBnYCb9AKhCEvg7aS0Q3RSbtrOBSfyYkTcE';
-const supabase = createClient(supabaseUrl, supabaseKey);
-
-
-export { supabase };
+// null when they aren't set, so the game still works and the leaderboard says it's unavailable
+export const supabase: SupabaseClient | null =
+  supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;

@@ -38,6 +38,12 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({ isOpen, onClose, refre
     setLoading(true);
     setError(null);
 
+    if (!supabase) {
+      setError("The leaderboard isn't available right now");
+      setLoading(false);
+      return;
+    }
+
     try {
       let query = supabase
         .from('leaderboard_scores')

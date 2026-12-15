@@ -16,6 +16,7 @@ import {
 import { generatePuzzle, PuzzleGrid, formatShareResults } from '../utils/puzzleGenerator';
 import { dailySeed, dailySeedLabel } from '../utils/random';
 import { getDailyResult, saveDailyResult } from '../utils/dailyPuzzle';
+import { supabase } from '../lib/supabase';
 
 interface CellState {
   character: DisneyCharacter | null;
@@ -65,8 +66,8 @@ export const DisneyGrid: React.FC = () => {
       setShowConfetti(true);
       setTimeout(() => setShowConfetti(false), 5000);
       
-      // Show submit score modal after a short delay
-      if (!hasSubmittedScore) {
+      // Show submit score modal after a short delay (unless there's no leaderboard to submit to)
+      if (!hasSubmittedScore && supabase) {
         setTimeout(() => setShowSubmitScore(true), 1000);
       }
     }
@@ -401,7 +402,7 @@ export const DisneyGrid: React.FC = () => {
           )}
           {isGameComplete && (
             <div className="mt-6 flex flex-wrap justify-center gap-4">
-              {!hasSubmittedScore && (
+              {!hasSubmittedScore && supabase && (
                 <button
                   onClick={() => setShowSubmitScore(true)}
                   className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-500 to-orange-500 

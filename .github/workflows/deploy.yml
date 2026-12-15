@@ -40,6 +40,10 @@ jobs:
         run: yarn test
       - name: Build
         run: yarn build
+        env:
+          # The leaderboard database, from Settings -> Secrets and variables -> Actions -> Variables
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
       - name: Serve the app for deep links
         # GitHub Pages has no fallback for app routes: opening or refreshing a path under
         # /DisneyDoku/ would 404. Making the 404 page the app itself lets the router take over.

@@ -1,0 +1,27 @@
+# Supabase pauses a free project after about a week without requests. Reading one leaderboard
+# row every few days keeps it awake. Uses the same Actions variables as the deploy.
+name: Keep the leaderboard database awake
+
+on:
+  schedule:
+    - cron: "17 9 */3 * *" # 09:17 UTC every third day
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read one leaderboard row
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY aren't set; nothing to keep awake."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 30 \
+            "$SUPABASE_URL/rest/v1/leaderboard_scores?select=id&limit=1" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY"

@@ -50,6 +50,7 @@ export const SubmitScoreModal: React.FC<SubmitScoreModalProps> = ({
     setError(null);
 
     try {
+      if (!supabase) throw new Error('The leaderboard database is not configured');
       const { error: insertError } = await supabase
         .from('leaderboard_scores')
         .insert({

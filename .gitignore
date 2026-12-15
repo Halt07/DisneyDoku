@@ -1,2 +1,6 @@
 dist/
 node_modules/
+
+# Local settings, e.g. the Supabase address and key
+.env.local
+.env.*.local
