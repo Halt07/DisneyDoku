@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { searchCharacters, DisneyCharacter } from '../data/characterDatabase';
+import { searchCharactersWithAliases, DisneyCharacter, SearchResult } from '../data/characterDatabase';
 
 interface CharacterInputProps {
   onSelect: (character: DisneyCharacter) => void;
@@ -13,7 +13,7 @@ export const CharacterInput: React.FC<CharacterInputProps> = ({
   placeholder = 'Type a character name...'
 }) => {
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<DisneyCharacter[]>([]);
+  const [results, setResults] = useState<SearchResult[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -26,7 +26,7 @@ export const CharacterInput: React.FC<CharacterInputProps> = ({
 
   useEffect(() => {
     if (query.length >= 1) {
-      const matches = searchCharacters(query);
+      const matches = searchCharactersWithAliases(query);
       setResults(matches);
       setIsOpen(matches.length > 0);
       setSelectedIndex(0);
@@ -67,7 +67,7 @@ export const CharacterInput: React.FC<CharacterInputProps> = ({
       case 'Enter':
         e.preventDefault();
         if (results[selectedIndex]) {
-          handleSelect(results[selectedIndex]);
+          handleSelect(results[selectedIndex].character);
         }
         break;
       case 'Escape':
@@ -106,7 +106,7 @@ export const CharacterInput: React.FC<CharacterInputProps> = ({
           className="absolute z-50 w-full mt-2 bg-white border-2 border-purple-200 
                      rounded-xl shadow-xl max-h-64 overflow-y-auto"
         >
-          {results.map((character, index) => (
+          {results.map(({ character, alias }, index) => (
             <button
               key={`${character.name}|${character.movie}`}
               onClick={() => handleSelect(character)}
@@ -124,7 +124,10 @@ export const CharacterInput: React.FC<CharacterInputProps> = ({
                 {character.name.charAt(0)}
               </div>
               <div>
-                <div className="font-semibold text-gray-800">{character.name}</div>
+                <div className="font-semibold text-gray-800">
+                  {character.name}
+                  {alias && <span className="font-normal text-gray-500"> · {alias}</span>}
+                </div>
                 <div className="text-sm text-gray-500">{character.movie}</div>
               </div>
             </button>

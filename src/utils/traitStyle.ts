@@ -43,6 +43,7 @@ export const getTraitIcon = (trait: string): string => {
   if (trait === Trait.Toy) return '🧸';
   if (trait === Trait.Robot) return '🤖';
   if (trait === Trait.Monster) return '👹';
+  if (trait === Trait.Alien) return '👽';
   
   // Special icons
   if (trait === Trait.Musical) return '🎵';
@@ -61,7 +62,9 @@ export const getTraitIcon = (trait: string): string => {
   if (trait === Trait.Armor) return '🛡️';
   if (trait === Trait.Hat) return '🎩';
   if (trait === Trait.FacialHair) return '🧔';
+  if (trait === Trait.Glasses) return '👓';
   if (trait === Trait.Weapon) return '⚔️';
+  if (trait === Trait.Disguise) return '🥸';
   if (trait === Trait.Powers) return '⚡';
   if (trait === Trait.Tech) return '💻';
   if (trait === Trait.Fly) return '🦅';

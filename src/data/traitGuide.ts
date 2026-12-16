@@ -79,7 +79,8 @@ export const TRAIT_GUIDE: GuideSection[] = [
       one(Kind.Magical, 'A magical being, or something brought to life or changed by magic, like the enchanted objects in Beauty and the Beast. Magical is what they are; Has Powers is what they can do. Lumière is magical but has no powers, Mr. Incredible has powers without being magical, and Genie is both.', 'Lumière'),
       one(Kind.Toy, 'A toy, or a character who is one.', 'Buzz Lightyear'),
       one(Kind.Robot, 'A robot, android or other built machine with a mind of its own. The Cars characters count.', 'WALL-E'),
-      one(Kind.Monster, "A monster, creature or alien that isn't a real animal and doesn't look human.", 'James P. Sullivan(Sulley)', 'Sulley'),
+      one(Kind.Monster, "A monster, creature or alien that isn't a real animal and doesn't look human.", 'Sulley'),
+      one(Kind.Alien, "From another planet, whatever they look like. Toy aliens count, and so do the creatures of Star Wars' galaxy far, far away. Beings from other dimensions or magic worlds, like Mewni or the Boiling Isles, don't.", 'Stitch'),
       one(Gender.Male, 'The character is male.', 'Pinocchio'),
       one(Gender.Female, 'The character is female.', 'Tinker Bell'),
     ],
@@ -102,6 +103,7 @@ export const TRAIT_GUIDE: GuideSection[] = [
       one(Appearance.Armor, 'Wears armor, a suit of armor or a protective battle suit for much of their story.', 'Mulan'),
       one(Appearance.Hat, 'Wears a hat as part of their usual look. Caps, helmets, crowns and tiaras count. Hair bows, headbands and hoods do not.', 'Woody'),
       one(Appearance.FacialHair, "Has a beard, mustache, goatee or noticeable sideburns. Fur doesn't count.", 'Jafar'),
+      one(Appearance.Glasses, "Wears glasses, spectacles or sunglasses as part of their usual look. Goggles and monocles don't count.", 'Edna Mode'),
     ],
   },
   {
@@ -120,6 +122,7 @@ export const TRAIT_GUIDE: GuideSection[] = [
       one(Special.Reformed, "Starts out as a villain or an antagonist, or is misunderstood rather than truly bad, and changes sides or becomes good by the end.", 'Beast'),
       one(Special.Dies, "Dies on screen or in their story, even if they're brought back later. Characters who have already passed on, like ghosts and skeletons, count as well.", 'Mufasa'),
       one(Special.Weapon, "Fights with a sword, bow, spear, gun or similar, or with an everyday object used as one (like Rapunzel's frying pan). Fighting staffs count. Magic wands do not.", 'Merida'),
+      one(Special.Disguise, 'Poses as someone or something else, like Mulan as Ping, or keeps a secret identity, hero or villain. A disguise made by magic or a power counts too, like Ursula as Vanessa.', 'Mulan'),
     ],
   },
 ];

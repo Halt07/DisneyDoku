@@ -3,6 +3,7 @@ import { foldText } from '../utils/search';
 import { ALL_TRAITS, DisneyCharacter, Era, TRAIT_CATEGORIES, TraitsType } from './traits';
 import { characters } from './eras';
 import { TRAIT_RANKINGS } from './traitRankings';
+import { ALIASES } from './aliases';
 import { hashSeed, randomFor } from '../utils/random';
 
 // Function to find characters matching specific traits
@@ -36,13 +37,38 @@ export function getCharacterByName(name: string): DisneyCharacter | undefined {
   return characters.find((c) => c.name.toLowerCase() === name.toLowerCase());
 }
 
-// Function to search characters by partial name
+export interface SearchResult {
+  character: DisneyCharacter;
+  /** The other name that matched, when the search found the character by one of their aliases. */
+  alias?: string;
+}
+
+/** Characters whose name, or one of their other names, contains the query: name matches first, at most `limit`. */
+export function searchIn(
+  list: DisneyCharacter[],
+  aliases: Record<string, string[]>,
+  query: string,
+  limit = 10,
+): SearchResult[] {
+  const folded = foldText(query.trim());
+  if (!folded) return [];
+  const byName: SearchResult[] = list.filter((c) => foldText(c.name).includes(folded)).map((character) => ({ character }));
+  const found = new Set(byName.map((r) => r.character));
+  const byAlias: SearchResult[] = list.flatMap((character) => {
+    if (found.has(character)) return [];
+    const alias = (aliases[character.name] ?? []).find((a) => foldText(a).includes(folded));
+    return alias ? [{ character, alias }] : [];
+  });
+  return [...byName, ...byAlias].slice(0, limit);
+}
+
+// What the guess box shows as you type
+export function searchCharactersWithAliases(query: string): SearchResult[] {
+  return searchIn(characters, ALIASES, query);
+}
+
 export function searchCharacters(query: string): DisneyCharacter[] {
-  if (!query) return [];
-  const folded = foldText(query);
-  return characters
-    .filter((c) => foldText(c.name).includes(folded))
-    .slice(0, 10);
+  return searchCharactersWithAliases(query).map((r) => r.character);
 }
 
 // Development helpers: call them from the console or a test (see characterDatabase.test.ts).

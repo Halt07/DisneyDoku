@@ -2,6 +2,7 @@
 // Most of these catch mistakes made while adding or editing characters, and name what's wrong.
 import { describe, expect, it } from 'vitest';
 import {
+  ALIASES,
   ALL_TRAITS,
   characters,
   DisneyCharacter,
@@ -13,6 +14,7 @@ import {
   getUniquenessScore,
   Kind,
   searchCharacters,
+  searchIn,
   TRAIT_CATEGORIES,
   TRAIT_RANKINGS,
   validateCharacter,
@@ -125,7 +127,7 @@ describe('answers', () => {
   it('can be searched by part of a name', () => {
     const names = searchCharacters('dash').map((c) => c.name);
     expect(names).toContain('Dash');
-    expect(names).toContain('Dashiell(Dash) Parr');
+    expect(names).toContain('Dash Parr');
     expect(searchCharacters('a').length).toBeLessThanOrEqual(10);
   });
 
@@ -341,5 +343,42 @@ describe('the How to Play example', () => {
       return cell.kind === 'correct' ? getUniquenessScore(cell.name, row, col, EXAMPLE_SEED) : NaN;
     });
     expect(rare).toBeLessThan(common);
+  });
+});
+
+describe('alternate names', () => {
+  const names = new Set(characters.map((c) => c.name));
+  const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+
+  it('belong to real characters, spelled as the era files spell them', () => {
+    expect(Object.keys(ALIASES).filter((name) => !names.has(name))).toEqual([]);
+  });
+
+  it("aren't another character's name", () => {
+    const mainNames = new Set(characters.map((c) => fold(c.name)));
+    const clashes = Object.entries(ALIASES).flatMap(([name, aliases]) =>
+      aliases.filter((a) => mainNames.has(fold(a))).map((a) => `${name}: ${a}`),
+    );
+    expect(clashes).toEqual([]);
+  });
+
+  it("aren't already part of the main name, which search finds anyway", () => {
+    const redundant = Object.entries(ALIASES).flatMap(([name, aliases]) =>
+      aliases.filter((a) => fold(name).includes(fold(a))).map((a) => `${name}: ${a}`),
+    );
+    expect(redundant).toEqual([]);
+  });
+
+  it('let the guess box find Phil by typing Philoctetes', () => {
+    expect(searchCharacters('philoctetes').map((c) => c.name)).toContain('Phil');
+  });
+
+  it('find a character by another name, listing name matches first', () => {
+    const list: DisneyCharacter[] = [
+      { name: 'Prof. Callaghan', traits: [], movie: 'Big Hero 6' },
+      { name: 'Yokai Fan', traits: [], movie: 'Test' },
+    ];
+    const results = searchIn(list, { 'Prof. Callaghan': ['Yokai'] }, 'yokai');
+    expect(results.map((r) => [r.character.name, r.alias])).toEqual([['Yokai Fan', undefined], ['Prof. Callaghan', 'Yokai']]);
   });
 });

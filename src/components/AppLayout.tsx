@@ -274,6 +274,10 @@ const AppLayout: React.FC = () => {
                   <span className="w-2 h-2 bg-green-400 rounded-full" />
                   Robot
                 </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-green-400 rounded-full" />
+                  Alien
+                </li>
               </ul>
             </div>
 
@@ -306,11 +310,15 @@ const AppLayout: React.FC = () => {
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-yellow-400 rounded-full" />
-                  Appearance(Color, Armor, Hat or Facial Hair)
+                  Appearance(Color, Armor, Hat, Facial Hair or Glasses)
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-yellow-400 rounded-full" />
                   Wields a Weapon
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-yellow-400 rounded-full" />
+                  Uses a Disguise
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-yellow-400 rounded-full" />

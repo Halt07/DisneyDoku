@@ -41,6 +41,7 @@ export enum Kind {
   Toy = "Toy",
   Robot = "Robot",
   Monster = "Monster",
+  Alien = "Alien",
 }
 
 export enum Gender {
@@ -66,6 +67,7 @@ export enum Appearance {
   Armor = "Wears Armor",
   Hat = "Wears a Hat",
   FacialHair = "Has Facial Hair",
+  Glasses = "Wears Glasses",
 }
 
 export enum Special {
@@ -81,6 +83,7 @@ export enum Special {
   Reformed = "Reformed",
   Dies = "Dies",
   Weapon = "Wields a Weapon",
+  Disguise = "Uses a Disguise",
 }
 
 export const Trait = {
@@ -97,9 +100,9 @@ export type TraitsType = (typeof Trait)[keyof typeof Trait];
 export const TRAIT_CATEGORIES = {
   era: [Era.Popular, Era.Obscure, Era.Classic, Era.Afternoon, Era.Channel, Era.ModernChannel, Era.Junior, Era.Renaissance, Era.Pixar, Era.Modern],
   role: [Role.Hero, Role.Heroine, Role.Villain, Role.Sidekick, Role.Royalty, Role.Parent, Role.Rich, Role.Mentor],
-  type: [Kind.Human, Kind.Near, Kind.Animal, Kind.Magical, Kind.Toy, Kind.Robot, Kind.Monster, Gender.Male, Gender.Female],
-  appearance: [Appearance.Blue, Appearance.Red, Appearance.Pink, Appearance.Orange, Appearance.White, Appearance.Black, Appearance.Purple, Appearance.Yellow, Appearance.Brown, Appearance.Green, Appearance.Gray, Appearance.Armor, Appearance.Hat, Appearance.FacialHair],
-  special: [Special.Musical, Special.Transforms, Special.Tech, Special.Silent,  Special.Powers, Special.Fly, Special.Underwater, Special.Siblings, Special.Sequel, Special.Reformed, Special.Dies, Special.Weapon]
+  type: [Kind.Human, Kind.Near, Kind.Animal, Kind.Magical, Kind.Toy, Kind.Robot, Kind.Monster, Kind.Alien, Gender.Male, Gender.Female],
+  appearance: [Appearance.Blue, Appearance.Red, Appearance.Pink, Appearance.Orange, Appearance.White, Appearance.Black, Appearance.Purple, Appearance.Yellow, Appearance.Brown, Appearance.Green, Appearance.Gray, Appearance.Armor, Appearance.Hat, Appearance.FacialHair, Appearance.Glasses],
+  special: [Special.Musical, Special.Transforms, Special.Tech, Special.Silent,  Special.Powers, Special.Fly, Special.Underwater, Special.Siblings, Special.Sequel, Special.Reformed, Special.Dies, Special.Weapon, Special.Disguise]
 };
 
 export const ALL_TRAITS = [

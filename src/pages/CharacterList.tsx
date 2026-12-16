@@ -1,28 +1,40 @@
 import React, { useMemo, useState } from 'react';
 import { InfoPage, InfoSection } from '@/components/InfoPage';
 import { wordStartMatcher } from '@/utils/search';
-import { characters } from '@/data/characterDatabase';
+import { ALIASES, characters } from '@/data/characterDatabase';
 import { groupByTitle, TitleGroup } from '@/data/characterList';
 
 const ALL_GROUPS = groupByTitle(characters);
 const TOTAL_CHARACTERS = ALL_GROUPS.reduce((sum, group) => sum + group.names.length, 0);
 const LETTERS = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 
+// Other names by title and trimmed name, the way the cards list them
+const aliasKey = (title: string, name: string) => `${title}|${name}`;
+const ALIASES_BY_CARD = new Map(characters.map((c) => [aliasKey(c.movie, c.name.trim()), ALIASES[c.name] ?? []]));
+
 const sectionId = (letter: string) => (letter === '#' ? 'numbers' : `letter-${letter}`);
 
 interface ShownGroup extends TitleGroup {
   /** How many names the title has before the search narrows it. */
   total: number;
+  /** For names the search found by another name, that name, shown beside them. */
+  aliasHits: Record<string, string>;
 }
 
 // A search for a title shows its whole cast; a search for a character shows just the names that match
 const filterGroups = (query: string): ShownGroup[] => {
   const match = wordStartMatcher(query);
-  return ALL_GROUPS.map((group) => ({
-    ...group,
-    total: group.names.length,
-    names: match(group.title) ? group.names : group.names.filter(match),
-  })).filter((group) => group.names.length > 0);
+  return ALL_GROUPS.map((group) => {
+    if (match(group.title)) return { ...group, total: group.names.length, aliasHits: {} };
+    const aliasHits: Record<string, string> = {};
+    const names = group.names.filter((name) => {
+      if (match(name)) return true;
+      const alias = ALIASES_BY_CARD.get(aliasKey(group.title, name))?.find(match);
+      if (alias) aliasHits[name] = alias;
+      return alias !== undefined;
+    });
+    return { ...group, total: group.names.length, names, aliasHits };
+  }).filter((group) => group.names.length > 0);
 };
 
 const TitleCard: React.FC<{ group: ShownGroup; searching: boolean }> = ({ group, searching }) => (
@@ -40,6 +52,7 @@ const TitleCard: React.FC<{ group: ShownGroup; searching: boolean }> = ({ group,
       {group.names.map((name) => (
         <li key={name} className="px-2 py-0.5 rounded-full bg-gray-100 text-sm text-gray-700">
           {name}
+          {group.aliasHits[name] && <span className="text-gray-500"> · {group.aliasHits[name]}</span>}
         </li>
       ))}
     </ul>

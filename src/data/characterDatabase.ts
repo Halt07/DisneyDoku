@@ -9,3 +9,4 @@ export * from './traits';
 export * from './eras';
 export * from './traitRankings';
 export * from './databaseUtils';
+export * from './aliases';
