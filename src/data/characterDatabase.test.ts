@@ -128,6 +128,11 @@ describe('answers', () => {
     expect(names).toContain('Dashiell(Dash) Parr');
     expect(searchCharacters('a').length).toBeLessThanOrEqual(10);
   });
+
+  it('can be searched without typing accents', () => {
+    expect(searchCharacters('hector').map((c) => c.name)).toContain('Héctor');
+    expect(searchCharacters('senor senior').map((c) => c.name)).toContain('Señor Senior Sr.');
+  });
 });
 
 describe('puzzles', () => {

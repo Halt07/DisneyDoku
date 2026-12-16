@@ -9,5 +9,3 @@ Example:
 - [x] King Louie: Blue, Green. His TaleSpin shirt
 
 ## To apply
-
-New characters from MISSING_SHOWS.md. Fill in the colors after the colon and check the line. A `?` is my unsure guess.

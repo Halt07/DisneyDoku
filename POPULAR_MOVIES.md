@@ -41,6 +41,8 @@ for anything else, like a character who should or shouldn't get it on their own.
 - [ ] The Incredibles 2 (7 characters)
 - [ ] Inside Out 2 (5 characters) // recent and huge
 - [ ] Moana 2 (5 characters) // recent
+- [x] Frozen 2 (6 characters) // added with the new characters
+- [ ] Zootopia 2 (2 characters) // recent
 - [ ] Hercules (11 characters)
 - [ ] The Princess and the Frog (9 characters)
 - [x] Big Hero 6 (10 characters)

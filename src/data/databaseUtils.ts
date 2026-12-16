@@ -1,4 +1,5 @@
 // Looking up characters, scoring them, and development helpers for checking the data
+import { foldText } from '../utils/search';
 import { ALL_TRAITS, DisneyCharacter, Era, TRAIT_CATEGORIES, TraitsType } from './traits';
 import { characters } from './eras';
 import { TRAIT_RANKINGS } from './traitRankings';
@@ -38,9 +39,9 @@ export function getCharacterByName(name: string): DisneyCharacter | undefined {
 // Function to search characters by partial name
 export function searchCharacters(query: string): DisneyCharacter[] {
   if (!query) return [];
-  const lowerQuery = query.toLowerCase();
+  const folded = foldText(query);
   return characters
-    .filter((c) => c.name.toLowerCase().includes(lowerQuery))
+    .filter((c) => foldText(c.name).includes(folded))
     .slice(0, 10);
 }
 
