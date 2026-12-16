@@ -30,6 +30,9 @@ import {
 } from '../utils/puzzleGenerator';
 import { ALL_ERAS, canExclude, MIN_ERAS } from '../utils/eraSettings';
 import { dailySeed, isDailySeed, seededRandom, shuffle } from '../utils/random';
+import { TRAIT_GUIDE } from './traitGuide';
+import { groupByTitle } from './characterList';
+import { getTraitIcon } from '../utils/traitStyle';
 
 const ERAS: string[] = TRAIT_CATEGORIES.era;
 const ROLES: string[] = TRAIT_CATEGORIES.role;
@@ -257,5 +260,46 @@ describe('the distinct answers check', () => {
   it('moves an earlier answer aside when that frees one for a later cell', () => {
     // Cell 1 takes Ariel first, then has to switch to Belle so cell 2 can have Ariel
     expect(hasDistinctAnswers([['Ariel', 'Belle'], ['Ariel'], ['Belle', 'Mulan']])).toBe(true);
+  });
+});
+
+describe('the trait guide', () => {
+  const entries = TRAIT_GUIDE.flatMap((section) => section.entries);
+  const explained = entries.flatMap((entry) => entry.traits);
+
+  it('explains every trait exactly once', () => {
+    const missing = ALL_TRAITS.filter((trait) => !explained.includes(trait));
+    const repeated = explained.filter((trait, i) => explained.indexOf(trait) !== i);
+    expect({ missing, repeated }).toEqual({ missing: [], repeated: [] });
+  });
+
+  it('gives examples that really have the trait', () => {
+    const wrong = entries
+      .flatMap((entry) => entry.examples)
+      .filter((example) => !characters.find((c) => c.name === example.name)?.traits.includes(example.trait))
+      .map((example) => `${example.name}: ${example.trait}`);
+    expect(wrong).toEqual([]);
+  });
+
+  it('gives every trait its own icon', () => {
+    expect(ALL_TRAITS.filter((trait) => getTraitIcon(trait) === '⭐')).toEqual([]);
+  });
+});
+
+describe('the character list', () => {
+  const groups = groupByTitle(characters);
+
+  it('lists every character once, under their film or show', () => {
+    const listed = groups.flatMap((group) => group.names.map((name) => `${name} (${group.title})`)).sort();
+    const expected = [...new Set(characters.map((c) => `${c.name.trim()} (${c.movie})`))].sort();
+    expect(listed).toEqual(expected);
+  });
+
+  it('sorts titles A to Z, ignoring a leading The or A', () => {
+    const titles = groups.map((group) => group.title);
+    expect(titles.indexOf('Aladdin')).toBeLessThan(titles.indexOf('A Goofy Movie'));
+    expect(titles.indexOf('A Goofy Movie')).toBeLessThan(titles.indexOf('The Lion King'));
+    expect(groups.find((group) => group.title === 'The Lion King')?.letter).toBe('L');
+    expect(groups.find((group) => group.title === '101 Dalmatians')?.letter).toBe('#');
   });
 });

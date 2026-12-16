@@ -5,7 +5,7 @@ when asked for missing traits; you can also add your own lines. Lines marked `[x
 alone. Use `//` for notes, for example how rare the character should be on that trait's ranking list.
 
 Example:
+
 - [x] Rajah: Transforms. Genie turns him into a cub // fairly rare
 
 ## To apply
-

@@ -20,7 +20,7 @@ export const afternoonCharacters: DisneyCharacter[] = [
   { name: 'Puck', traits: [Era.Afternoon, Era.Obscure, Role.Villain, Appearance.Red, Appearance.Purple, Kind.Near, Kind.Magical, Appearance.Black, Gender.Male, Special.Transforms], movie: 'Gargoyles' },
   { name: 'Owen', traits: [Era.Afternoon, Era.Obscure, Role.Villain, Role.Sidekick, Appearance.Black, Kind.Human, Gender.Male, Special.Transforms], movie: 'Gargoyles' },
   { name: 'Elisa Maza', traits: [Era.Afternoon, Era.Obscure, Role.Sidekick, Role.Mentor, Kind.Human, Appearance.Red, Gender.Female, Special.Siblings, Special.Weapon, Role.LoveInterest], movie: 'Gargoyles' },
-  { name: 'Scrooge McDuck', traits: [Era.Afternoon, Era.ModernChannel, Era.Popular, Role.Hero, Role.Mentor, Gender.Male, Kind.Animal, Role.Rich, Appearance.Blue, Appearance.Red, Appearance.Hat, Appearance.FacialHair], movie: 'DuckTales' },
+  { name: 'Scrooge McDuck', traits: [Era.Afternoon, Era.ModernChannel, Era.Popular, Role.Hero, Role.Mentor, Gender.Male, Kind.Animal, Role.Rich, Appearance.Blue, Appearance.Red, Appearance.Hat, Appearance.FacialHair, Role.Parent], movie: 'DuckTales' },
   { name: 'Huey Duck', traits: [Era.Afternoon, Era.ModernChannel, Era.Popular, Role.Sidekick, Gender.Male, Kind.Animal, Appearance.Red, Special.Siblings, Appearance.Hat], movie: 'DuckTales' },
   { name: 'Dewey Duck', traits: [Era.Afternoon, Era.ModernChannel, Era.Popular, Role.Sidekick, Gender.Male, Kind.Animal, Appearance.Blue, Special.Siblings, Appearance.Hat], movie: 'DuckTales' },
   { name: 'Louie Duck', traits: [Era.Afternoon, Era.ModernChannel, Era.Popular, Role.Sidekick, Gender.Male, Kind.Animal, Appearance.Green, Special.Siblings, Appearance.Hat], movie: 'DuckTales' },

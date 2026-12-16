@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { DisneyGrid } from './DisneyGrid';
 const AppLayout: React.FC = () => {
   return <div className="min-h-screen bg-gradient-to-b from-purple-50 via-blue-50 to-white">
@@ -356,10 +357,10 @@ const AppLayout: React.FC = () => {
                   <button className="hover:text-white transition-colors">How to Play</button>
                 </li>
                 <li>
-                  <button className="hover:text-white transition-colors">Character List</button>
+                  <Link to="/characters" className="hover:text-white transition-colors">Character List</Link>
                 </li>
                 <li>
-                  <button className="hover:text-white transition-colors">Trait Guide</button>
+                  <Link to="/trait-guide" className="hover:text-white transition-colors">Trait Guide</Link>
                 </li>
               </ul>
             </div>
