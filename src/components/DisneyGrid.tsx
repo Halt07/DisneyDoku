@@ -3,7 +3,7 @@ import { GridCell } from './GridCell';
 import { TraitLabel } from './TraitLabel';
 import { CharacterInput } from './CharacterInput';
 import { ScoreDisplay, computeUniquenessScore } from './ScoreDisplay';
-import { HelpModal } from './HelpModal';
+import { MAX_GUESSES } from '../utils/game';
 import { Confetti } from './Confetti';
 import { SubmitScoreModal } from './SubmitScoreModal';
 import { Leaderboard } from './Leaderboard';
@@ -26,7 +26,12 @@ interface CellState {
   uniquenessScore: number | null;
 }
 
-export const DisneyGrid: React.FC = () => {
+interface DisneyGridProps {
+  /** Opens How to Play, which the page owns so the footer link can open it too. */
+  onShowHelp: () => void;
+}
+
+export const DisneyGrid: React.FC<DisneyGridProps> = ({ onShowHelp }) => {
   // Eras the player left out of random puzzles (saved in this browser)
   const [excludedEras, setExcludedEras] = useState<string[]>(getExcludedEras);
   const [puzzle, setPuzzle] = useState<PuzzleGrid>(() => generatePuzzle(undefined, excludedEras));
@@ -34,7 +39,6 @@ export const DisneyGrid: React.FC = () => {
     Array(9).fill(null).map(() => ({ character: null, isCorrect: null, uniquenessScore: null }))
   );
   const [selectedCell, setSelectedCell] = useState<number | null>(null);
-  const [showHelp, setShowHelp] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
   const [showSubmitScore, setShowSubmitScore] = useState(false);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
@@ -44,7 +48,7 @@ export const DisneyGrid: React.FC = () => {
   const [incorrectGuesses, setIncorrectGuesses] = useState(0);
   const [showAlreadyPlayed, setShowAlreadyPlayed] = useState(false);
   const [showEraSettings, setShowEraSettings] = useState(false);
-  const maxIncorrect = 9;
+  const maxIncorrect = MAX_GUESSES;
   const isDaily = puzzle.seed !== undefined;
   const isCustom = (puzzle.excludedEras?.length ?? 0) > 0;
 
@@ -203,7 +207,6 @@ export const DisneyGrid: React.FC = () => {
   return (
     <div className="w-full max-w-6xl mx-auto px-4">
       <Confetti isActive={showConfetti} />
-      <HelpModal isOpen={showHelp} onClose={() => setShowHelp(false)} />
       <SubmitScoreModal
         isOpen={showSubmitScore}
         onClose={() => setShowSubmitScore(false)}
@@ -268,7 +271,7 @@ export const DisneyGrid: React.FC = () => {
             Daily Puzzle
           </button>
           <button
-            onClick={() => setShowHelp(true)}
+            onClick={onShowHelp}
             className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-blue-200 
                        rounded-xl font-semibold text-blue-700 hover:bg-blue-50 
                        hover:border-blue-300 transition-all duration-200 shadow-sm"

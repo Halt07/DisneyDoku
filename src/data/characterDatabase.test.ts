@@ -32,6 +32,7 @@ import { ALL_ERAS, canExclude, MIN_ERAS } from '../utils/eraSettings';
 import { dailySeed, isDailySeed, seededRandom, shuffle } from '../utils/random';
 import { TRAIT_GUIDE } from './traitGuide';
 import { groupByTitle } from './characterList';
+import { EXAMPLE_CELLS, EXAMPLE_COLS, EXAMPLE_GUESS, EXAMPLE_ROWS, EXAMPLE_SEED } from './howToPlay';
 import { getTraitIcon } from '../utils/traitStyle';
 
 const ERAS: string[] = TRAIT_CATEGORIES.era;
@@ -301,5 +302,39 @@ describe('the character list', () => {
     expect(titles.indexOf('A Goofy Movie')).toBeLessThan(titles.indexOf('The Lion King'));
     expect(groups.find((group) => group.title === 'The Lion King')?.letter).toBe('L');
     expect(groups.find((group) => group.title === '101 Dalmatians')?.letter).toBe('#');
+  });
+});
+
+describe('the How to Play example', () => {
+  const cellTraits = (i: number) => [EXAMPLE_ROWS[Math.floor(i / EXAMPLE_COLS.length)], EXAMPLE_COLS[i % EXAMPLE_COLS.length]];
+  const find = (name: string) => characters.find((c) => c.name === name)!;
+
+  it('fills every cell, with exactly one selected', () => {
+    expect(EXAMPLE_CELLS).toHaveLength(EXAMPLE_ROWS.length * EXAMPLE_COLS.length);
+    expect(EXAMPLE_CELLS.filter((cell) => cell.kind === 'selected')).toHaveLength(1);
+  });
+
+  it('marks right answers right and wrong answers wrong', () => {
+    const mistakes = EXAMPLE_CELLS.flatMap((cell, i) => {
+      if (cell.kind === 'selected') return [];
+      const [row, col] = cellTraits(i);
+      const fits = validateCharacter(find(cell.name), row, col);
+      return fits === (cell.kind === 'correct') ? [] : [`${cell.name} (${row} + ${col})`];
+    });
+    expect(mistakes).toEqual([]);
+  });
+
+  it('types a guess that fits the selected cell', () => {
+    const [row, col] = cellTraits(EXAMPLE_CELLS.findIndex((cell) => cell.kind === 'selected'));
+    expect(validateCharacter(find(EXAMPLE_GUESS), row, col)).toBe(true);
+  });
+
+  it('shows the rare pick scoring lower than the common one, as its text says', () => {
+    const [common, rare] = [0, 2].map((i) => {
+      const cell = EXAMPLE_CELLS[i];
+      const [row, col] = cellTraits(i);
+      return cell.kind === 'correct' ? getUniquenessScore(cell.name, row, col, EXAMPLE_SEED) : NaN;
+    });
+    expect(rare).toBeLessThan(common);
   });
 });

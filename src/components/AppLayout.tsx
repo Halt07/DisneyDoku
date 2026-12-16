@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DisneyGrid } from './DisneyGrid';
+import { HelpModal } from './HelpModal';
 const AppLayout: React.FC = () => {
+  const [showHelp, setShowHelp] = useState(false);
   return <div className="min-h-screen bg-gradient-to-b from-purple-50 via-blue-50 to-white">
       {/* Header */}
       <header className="bg-gradient-to-r from-purple-600 via-blue-600 to-purple-600 text-white shadow-lg">
@@ -105,7 +107,8 @@ const AppLayout: React.FC = () => {
 
       {/* Main Game Section */}
       <main className="py-8 sm:py-12">
-        <DisneyGrid />
+        <HelpModal isOpen={showHelp} onClose={() => setShowHelp(false)} />
+        <DisneyGrid onShowHelp={() => setShowHelp(true)} />
       </main>
 
       {/* Features Section */}
@@ -354,7 +357,7 @@ const AppLayout: React.FC = () => {
               <h4 className="font-bold mb-4">Quick Links</h4>
               <ul className="space-y-2 text-purple-200">
                 <li>
-                  <button className="hover:text-white transition-colors">How to Play</button>
+                  <button onClick={() => setShowHelp(true)} className="hover:text-white transition-colors">How to Play</button>
                 </li>
                 <li>
                   <Link to="/characters" className="hover:text-white transition-colors">Character List</Link>

@@ -1,5 +1,44 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Modal, ModalTitle } from './Modal';
+import { HowToPlayExample } from './HowToPlayExample';
+import { characters, TRAIT_CATEGORIES } from '../data/characterDatabase';
+import { EXAMPLE_CELLS, EXAMPLE_COLS, EXAMPLE_GUESS, EXAMPLE_ROWS } from '../data/howToPlay';
+import { MAX_GUESSES } from '../utils/game';
+
+const findCharacter = (name: string) => characters.find((c) => c.name === name);
+const nameOf = (index: number) => {
+  const cell = EXAMPLE_CELLS[index];
+  return cell.kind === 'selected' ? '' : cell.name;
+};
+const selectedIndex = EXAMPLE_CELLS.findIndex((cell) => cell.kind === 'selected');
+const selectedRow = EXAMPLE_ROWS[Math.floor(selectedIndex / EXAMPLE_COLS.length)];
+const selectedCol = EXAMPLE_COLS[selectedIndex % EXAMPLE_COLS.length];
+const guessMovie = findCharacter(EXAMPLE_GUESS)?.movie;
+const commonPick = nameOf(0);
+const rarePick = nameOf(2);
+const wrongPick = nameOf(3);
+const wrongEra = findCharacter(wrongPick)?.traits.find((trait) => (TRAIT_CATEGORIES.era as string[]).includes(trait));
+
+// Built from the trait lists, so a new trait shows up here without editing this screen
+const CATEGORY_BOXES: { title: string; traits: string[]; background: string; heading: string; note?: string }[] = [
+  {
+    title: 'Era',
+    traits: TRAIT_CATEGORIES.era,
+    background: 'bg-purple-50',
+    heading: 'text-purple-800',
+    note: "Use Customize Eras to leave out ones you don't know (random puzzles only; the daily always uses all characters).",
+  },
+  { title: 'Role', traits: TRAIT_CATEGORIES.role, background: 'bg-blue-50', heading: 'text-blue-800' },
+  { title: 'Type', traits: TRAIT_CATEGORIES.type, background: 'bg-green-50', heading: 'text-green-800' },
+  {
+    title: 'Appearance',
+    traits: TRAIT_CATEGORIES.appearance,
+    background: 'bg-yellow-50',
+    heading: 'text-yellow-800',
+  },
+  { title: 'Special', traits: TRAIT_CATEGORIES.special, background: 'bg-yellow-50', heading: 'text-yellow-800' },
+];
 
 interface HelpModalProps {
   isOpen: boolean;
@@ -10,7 +49,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} className="max-w-2xl max-h-[90vh] overflow-y-auto">
       {/* Header */}
-      <div className="sticky top-0 bg-gradient-to-r from-purple-600 to-blue-600 text-white p-6 rounded-t-2xl">
+      <div className="sticky top-0 z-20 bg-gradient-to-r from-purple-600 to-blue-600 text-white p-6 rounded-t-2xl">
         <div className="flex items-center justify-between">
           <ModalTitle className="text-2xl font-bold flex items-center gap-2">
             <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -44,38 +83,44 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
           </p>
         </section>
 
-        {/* How It Works */}
+        {/* Worked example */}
         <section>
-          <h3 className="text-lg font-bold text-purple-800 mb-2 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-purple-800 mb-3 flex items-center gap-2">
             <span className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">2</span>
             How It Works
           </h3>
-          <ul className="space-y-2 text-gray-700">
-            <li className="flex items-start gap-2">
-              <svg className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              Click on any empty cell to select it
-            </li>
-            <li className="flex items-start gap-2">
-              <svg className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              Type a Disney character's name in the search box
-            </li>
-            <li className="flex items-start gap-2">
-              <svg className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              Select from the dropdown to submit your answer
-            </li>
-            <li className="flex items-start gap-2">
-              <svg className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              Green = Correct! Red = Doesn't match both traits
-            </li>
-          </ul>
+          <HowToPlayExample />
+          <ol className="mt-5 space-y-2.5 text-gray-700">
+            {[
+              <>
+                <strong>Pick an empty cell.</strong> It lights up so you know which one you're answering.
+              </>,
+              <>
+                <strong>Its row and column are the two traits to match.</strong> Here that's{' '}
+                <em>{selectedRow}</em> and <em>{selectedCol}</em>, so you need a character who is both.
+              </>,
+              <>
+                <strong>Type a name in the box above the grid</strong>, then pick the character from the list.{' '}
+                {EXAMPLE_GUESS} fits: he's from {guessMovie} and can fly.
+              </>,
+              <>
+                <strong>Right answers turn green and show a uniqueness score.</strong> The lower the %, the rarer your
+                pick: {rarePick} scores lower than {commonPick}, who most people think of first.
+              </>,
+              <>
+                <strong>Wrong answers flash red and use up one of your {MAX_GUESSES} guesses.</strong> {wrongPick} can fly,
+                but he's from {wrongEra}, not {EXAMPLE_ROWS[1]}.
+              </>,
+            ].map((text, i) => (
+              <li key={i} className="flex items-start gap-3">
+                <span className="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-pink-500 text-white text-xs font-bold flex items-center justify-center">
+                  {i + 1}
+                </span>
+                <span className="text-sm leading-relaxed">{text}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-3 text-sm text-gray-600">Each character can only be used once per grid.</p>
         </section>
 
         {/* Scoring */}
@@ -89,15 +134,15 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
           </p>
           <div className="grid grid-cols-2 gap-2">
             <div className="flex items-center gap-2 p-2 bg-purple-100 rounded-lg">
-              <span className="px-2 py-1 bg-gradient-to-r from-purple-500 to-purple-600 text-white text-xs font-bold rounded">1-10%</span>
+              <span className="px-2 py-1 bg-gradient-to-r from-purple-500 to-purple-600 text-white text-xs font-bold rounded">1-15%</span>
               <span className="text-sm font-medium text-purple-800">Legendary!</span>
             </div>
             <div className="flex items-center gap-2 p-2 bg-blue-100 rounded-lg">
-              <span className="px-2 py-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs font-bold rounded">11-25%</span>
+              <span className="px-2 py-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs font-bold rounded">16-30%</span>
               <span className="text-sm font-medium text-blue-800">Rare</span>
             </div>
             <div className="flex items-center gap-2 p-2 bg-green-100 rounded-lg">
-              <span className="px-2 py-1 bg-gradient-to-r from-green-500 to-green-600 text-white text-xs font-bold rounded">26-45%</span>
+              <span className="px-2 py-1 bg-gradient-to-r from-green-500 to-green-600 text-white text-xs font-bold rounded">31-45%</span>
               <span className="text-sm font-medium text-green-800">Uncommon</span>
             </div>
             <div className="flex items-center gap-2 p-2 bg-yellow-100 rounded-lg">
@@ -107,69 +152,37 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
           </div>
         </section>
 
-        {/* Example */}
-        <section>
-          <h3 className="text-lg font-bold text-purple-800 mb-2 flex items-center gap-2">
-            <span className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">4</span>
-            Example
-          </h3>
-          <div className="bg-gray-50 rounded-xl p-4">
-            <p className="text-gray-700 mb-3">
-              If the row trait is <strong>"Disney Renaissance"</strong> and the column trait is <strong>"Sidekick"</strong>:
-            </p>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-                <span className="text-gray-700"><strong>Sebastian</strong> - From The Little Mermaid, is a sidekick</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-                <span className="text-gray-700"><strong>Timon</strong> - From The Lion King, is a sidekick</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <svg className="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-                </svg>
-                <span className="text-gray-700"><strong>Olaf</strong> - Wrong! He's Modern Disney, not Renaissance</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* Trait Categories */}
         <section>
           <h3 className="text-lg font-bold text-purple-800 mb-2 flex items-center gap-2">
-            <span className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">5</span>
+            <span className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">4</span>
             Trait Categories
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="bg-purple-50 p-3 rounded-lg">
-              <h4 className="font-semibold text-purple-800 mb-1">Era</h4>
-              <p className="text-sm text-gray-600">Popular Disney, Obscure Disney, Classic Disney, Disney Renaissance, Pixar, Disney Afternoon, Disney Channel Originals, Modern Disney Channel, Disney Junior, Modern Disney</p>
-              <p className="text-xs text-gray-500 mt-1">Use Customize Eras to leave out ones you don't know (random puzzles only; the daily always uses all characters).</p>
-            </div>
-            <div className="bg-blue-50 p-3 rounded-lg">
-              <h4 className="font-semibold text-blue-800 mb-1">Role</h4>
-              <p className="text-sm text-gray-600">Hero, Heroine, Villain, Sidekick, Royalty, Parent, Rich, Mentor, Love Interest</p>
-            </div>
-            <div className="bg-green-50 p-3 rounded-lg">
-              <h4 className="font-semibold text-green-800 mb-1">Type</h4>
-              <p className="text-sm text-gray-600">Human, Near Human, Animal, Magical, Toy, Robot, Monster</p>
-            </div>
-            <div className="bg-yellow-50 p-3 rounded-lg">
-              <h4 className="font-semibold text-yellow-800 mb-1">Special</h4>
-              <p className="text-sm text-gray-600">Musical, Wears a Color, Wears a Hat, Has Facial Hair, Wields a Weapon, Has Powers, Can Fly, Underwater, Has Siblings</p>
-            </div>
+            {CATEGORY_BOXES.map((box) => (
+              <div key={box.title} className={`${box.background} p-3 rounded-lg`}>
+                <h4 className={`font-semibold ${box.heading} mb-1`}>{box.title}</h4>
+                <p className="text-sm text-gray-600">{box.traits.join(', ')}</p>
+                {box.note && <p className="text-xs text-gray-500 mt-1">{box.note}</p>}
+              </div>
+            ))}
           </div>
+          <p className="mt-3 text-sm text-gray-600">
+            Not sure what a trait covers? The{' '}
+            <Link to="/trait-guide" className="text-purple-700 font-semibold hover:underline">
+              Trait Guide
+            </Link>{' '}
+            explains each one. Want to check a name or spelling? See the{' '}
+            <Link to="/characters" className="text-purple-700 font-semibold hover:underline">
+              Character List
+            </Link>
+            .
+          </p>
         </section>
       </div>
       
       {/* Footer */}
-      <div className="sticky bottom-0 bg-gray-50 p-4 rounded-b-2xl border-t">
+      <div className="sticky bottom-0 z-20 bg-gray-50 p-4 rounded-b-2xl border-t">
         <button
           onClick={onClose}
           className="w-full py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white 
