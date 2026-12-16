@@ -67,7 +67,6 @@ export const TRAIT_GUIDE: GuideSection[] = [
       one(Role.Parent, 'Has a child at any point in their story, sequels included, or takes on a parental role for someone, like Aunt Cass does for Hiro.', 'Mufasa'),
       one(Role.Rich, 'Notably wealthy, or living a life of luxury, in their story.', 'Scrooge McDuck'),
       one(Role.Mentor, 'Teaches, guides or gives important advice to another character.', 'Rafiki'),
-      one(Role.LoveInterest, "Someone another character has romantic feelings for, whether or not they feel the same. Having a crush of your own isn't enough, so Belle is a Love Interest but Gaston isn't. In a couple, both count.", 'Belle'),
     ],
   },
   {

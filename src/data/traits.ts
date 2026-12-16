@@ -31,7 +31,6 @@ export enum Role {
   Parent = "Parent",
   Rich = "Rich",
   Mentor = "Mentor",
-  LoveInterest = "Love Interest",
 }
 
 export enum Kind {
@@ -97,7 +96,7 @@ export type TraitsType = (typeof Trait)[keyof typeof Trait];
 
 export const TRAIT_CATEGORIES = {
   era: [Era.Popular, Era.Obscure, Era.Classic, Era.Afternoon, Era.Channel, Era.ModernChannel, Era.Junior, Era.Renaissance, Era.Pixar, Era.Modern],
-  role: [Role.Hero, Role.Heroine, Role.Villain, Role.Sidekick, Role.Royalty, Role.Parent, Role.Rich, Role.Mentor, Role.LoveInterest],
+  role: [Role.Hero, Role.Heroine, Role.Villain, Role.Sidekick, Role.Royalty, Role.Parent, Role.Rich, Role.Mentor],
   type: [Kind.Human, Kind.Near, Kind.Animal, Kind.Magical, Kind.Toy, Kind.Robot, Kind.Monster, Gender.Male, Gender.Female],
   appearance: [Appearance.Blue, Appearance.Red, Appearance.Pink, Appearance.Orange, Appearance.White, Appearance.Black, Appearance.Purple, Appearance.Yellow, Appearance.Brown, Appearance.Green, Appearance.Gray, Appearance.Armor, Appearance.Hat, Appearance.FacialHair],
   special: [Special.Musical, Special.Transforms, Special.Tech, Special.Silent,  Special.Powers, Special.Fly, Special.Underwater, Special.Siblings, Special.Sequel, Special.Reformed, Special.Dies, Special.Weapon]

@@ -236,7 +236,6 @@ const AppLayout: React.FC = () => {
                 <li className="flex items-center gap-2"><span className="w-2 h-2 bg-blue-400 rounded-full" />Royalty</li>
                 <li className="flex items-center gap-2"><span className="w-2 h-2 bg-blue-400 rounded-full" />Rich</li>
                 <li className="flex items-center gap-2"><span className="w-2 h-2 bg-blue-400 rounded-full" />Parent</li>
-                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-blue-400 rounded-full" />Love Interest</li>
               </ul>
             </div>
 

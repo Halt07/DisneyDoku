@@ -34,7 +34,6 @@ export const getTraitIcon = (trait: string): string => {
   if (trait === Trait.Parent) return '👨‍👩‍👧';
   if (trait === Trait.Rich) return '💲';
   if (trait === Trait.Mentor) return '🧙🏼‍♂️';
-  if (trait === Trait.LoveInterest) return '💕';
   
   // Type icons.
   if (trait === Trait.Human) return '🧑';
