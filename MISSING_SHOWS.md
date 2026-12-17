@@ -38,7 +38,16 @@ Disney Afternoon and 90s shows:
 
 Modern Disney Channel and Disney+:
 
+- [ ] The Proud Family: Louder and Prouder: Maya Leibowitz-Jenkins, KG, Barry Leibowitz-Jenkins, Randall Leibowitz-Jenkins. new characters in the 2022 revival [ModernChannel]
+- [ ] Dream Productions: Paula Persimmon, Janelle, Xeni. the 2024 Inside Out spinoff // I'm only sure of Paula; check the others [Pixar]
+- [ ] Star Wars: The Bad Batch: Omega, Hunter, Wrecker, Tech, Crosshair // Lucasfilm; only if Young Jedi Adventures makes Star Wars fair game, and Hunter needs a trailing space [ModernChannel, Obscure]
+
 Disney Junior (it has the fewest Scarred/Injured characters, so new shows help there too):
+
+- [ ] Mickey Mouse Funhouse: Funny. the talking playhouse [Junior]
+- [ ] Eureka!: Eureka. the young inventor in a Stone Age town [Junior]
+- [ ] The Rocketeer: Kit Secord. girl who inherits the rocket pack [Junior]
+- [ ] Kindergarten: The Musical // I don't know the cast well enough; check it [Junior]
 
 - [ ] Ariel: the 2024 Disney Junior series set in Atlantica // I don't know its new characters well enough; check the cast [Junior] //if there are new characters maybe
 - [ ] Sheriff Callie's Wild West: Callie, Peck, Toby [Junior]
