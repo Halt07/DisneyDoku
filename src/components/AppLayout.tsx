@@ -310,7 +310,7 @@ const AppLayout: React.FC = () => {
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-yellow-400 rounded-full" />
-                  Appearance(Color, Armor, Hat, Facial Hair or Glasses)
+                  Appearance(Color, Armor, Hat, Facial Hair, Glasses or Scars)
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-yellow-400 rounded-full" />

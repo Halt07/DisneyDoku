@@ -104,6 +104,7 @@ export const TRAIT_GUIDE: GuideSection[] = [
       one(Appearance.Hat, 'Wears a hat as part of their usual look. Caps, helmets, crowns and tiaras count. Hair bows, headbands and hoods do not.', 'Woody'),
       one(Appearance.FacialHair, "Has a beard, mustache, goatee or noticeable sideburns. Fur doesn't count.", 'Jafar'),
       one(Appearance.Glasses, "Wears glasses, spectacles or sunglasses as part of their usual look. Goggles and monocles don't count.", 'Edna Mode'),
+      one(Appearance.Scarred, "Has a lasting, visible injury as part of their usual look: a scar, a torn ear, an eye patch, or a missing or replaced limb, like a hook or a peg leg. Something they were born with doesn't count, and neither does an injury that heals.", 'Scar'),
     ],
   },
   {

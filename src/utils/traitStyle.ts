@@ -63,6 +63,7 @@ export const getTraitIcon = (trait: string): string => {
   if (trait === Trait.Hat) return '🎩';
   if (trait === Trait.FacialHair) return '🧔';
   if (trait === Trait.Glasses) return '👓';
+  if (trait === Trait.Scarred) return '🩹';
   if (trait === Trait.Weapon) return '⚔️';
   if (trait === Trait.Disguise) return '🥸';
   if (trait === Trait.Powers) return '⚡';
