@@ -25,7 +25,6 @@ Checked lines are the ones I think matter most; unchecked are optional. Era in b
 Recent releases (my information on 2026 films is thin, so check these):
 
 - [ ] Hoppers: Mabel, King George, Mayor Jerry. Pixar, March 2026 // I believe these are the main cast [Pixar] //Still contemplating
-- [ ] Hexed. Disney Animation, November 2026 // I don't know the cast [Modern]
 
 Classic-era package films and sequels:
 
@@ -33,7 +32,7 @@ Classic-era package films and sequels:
 
 Disney Afternoon and 90s shows:
 
-- [ ] Timon & Pumbaa: Quint, Toucan Dan // minor
+- [ ] Timon & Pumbaa: Fred, Boss Beaver, Irwin, Cheetata, Cheetato, Smolder the Bear, Little Jimmy. other recurring characters on Wikipedia's cast list [Afternoon, Obscure]
 - [ ] The Little Mermaid (1992 series): Urchin, Evil Manta [Afternoon, Obscure]
 
 2000s shows:
