@@ -176,4 +176,6 @@ export const ALIASES: Record<string, string[]> = {
   'Grime': ['Captain Grime'],
   'Gene': ['Gene the Genie'],
   'Will Vandom': ['Wilhelmina Vandom'],
+  'King George': ['Mammal King'],
+  'Dr. Sam': ['Samantha Emily Fairfax'],
 };

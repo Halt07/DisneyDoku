@@ -24,7 +24,6 @@ Checked lines are the ones I think matter most; unchecked are optional. Era in b
 
 Recent releases (my information on 2026 films is thin, so check these):
 
-- [ ] Hoppers: Mabel, King George, Mayor Jerry. Pixar, March 2026 // I believe these are the main cast [Pixar] //Still contemplating
 
 Classic-era package films and sequels:
 
