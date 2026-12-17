@@ -19,7 +19,7 @@ export const obscureCharacters: DisneyCharacter[] = [
   { name: 'Napoleon', traits: [Era.Obscure, Era.Classic, Role.Sidekick, Kind.Animal, Appearance.Brown, Special.Musical, Gender.Male], movie: 'The Aristocats' },
   { name: 'Roquefort the Mouse', traits: [Era.Obscure, Era.Classic, Role.Sidekick, Kind.Animal, Special.Musical, Appearance.Gray, Gender.Male], movie: 'The Aristocats' },
   { name: 'Scat Cat', traits: [Era.Obscure, Era.Classic, Role.Sidekick, Kind.Animal, Special.Musical, Appearance.Gray, Gender.Male, Appearance.Hat], movie: 'The Aristocats' },
-  { name: 'Abis Mal', traits: [Era.Obscure, Era.Afternoon, Special.Sequel, Role.Villain, Gender.Male, Kind.Human, Appearance.Blue, Appearance.White, Appearance.Hat, Appearance.FacialHair], movie: 'Aladdin: The Animated Series' },
+  { name: 'Abis Mal', traits: [Era.Renaissance, Era.Obscure, Era.Afternoon, Special.Sequel, Role.Villain, Gender.Male, Kind.Human, Appearance.Blue, Appearance.White, Appearance.Hat, Appearance.FacialHair], movie: 'The Return of Jafar' },
   { name: 'Mozenrath', traits: [Era.Obscure, Era.Afternoon, Special.Sequel, Role.Villain, Gender.Male, Kind.Human, Kind.Magical, Special.Powers, Appearance.Black, Appearance.Scarred], movie: 'Aladdin: The Animated Series' },
   { name: 'Sadira', traits: [Era.Obscure, Era.Afternoon, Special.Sequel, Role.Villain, Special.Reformed, Gender.Female, Kind.Human, Kind.Magical, Special.Powers, Appearance.Purple], movie: 'Aladdin: The Animated Series' },
   { name: 'Mechanicles', traits: [Era.Obscure, Era.Afternoon, Special.Sequel, Role.Villain, Gender.Male, Kind.Human, Special.Tech, Appearance.White, Appearance.Red], movie: 'Aladdin: The Animated Series' },

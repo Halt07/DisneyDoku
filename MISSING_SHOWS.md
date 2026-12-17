@@ -5,20 +5,60 @@ Lines marked `[x]` get added; `[ ]` lines are left alone. Use `//` for notes (fo
 
 ## To apply
 
+### Group entries left to split (one character per line)
+
 ### More of The Legend of Tarzan's recurring cast (confirmed on Wikipedia's cast list)
 
-- [ ] The Legend of Tarzan: Hugo. French Foreign Legion deserter and con man who works for Dumont
-- [ ] The Legend of Tarzan: Hooft. Hugo's fellow deserter and partner
 - [ ] The Legend of Tarzan: Keewazi. chief of the Waziri, Basuli's father
 - [ ] The Legend of Tarzan: Muviro. treacherous Waziri warrior who plots to kill Basuli and become chief
-- [ ] The Legend of Tarzan: Tublat. gorilla cast out for cheating when he challenged Kerchak
 - [ ] The Legend of Tarzan: Flynt and Mungo. gorilla brothers who grew up with Tarzan
-- [ ] The Legend of Tarzan: Lt. Col. Staquait. "scar-faced" Foreign Legion colonel hunting Hugo and Hooft // scarred
 - [ ] The Legend of Tarzan: Count Nikolas Rokoff. Russian count after treasure in the leopards' valley
 - [ ] The Legend of Tarzan: Lady Waltham. Clayton's sister, who poisons Tarzan for revenge
 - [ ] The Legend of Tarzan: Nuru and Sheeta. black panthers, frequent foes
 - [ ] The Legend of Tarzan: Hista. giant red python
 - [ ] The Legend of Tarzan: Zutho. shady mandrill
+
+### Films and shows not in the game yet (second pass)
+
+Checked lines are the ones I think matter most; unchecked are optional. Era in brackets.
+
+Recent releases (my information on 2026 films is thin, so check these):
+
+- [ ] Hoppers: Mabel, King George, Mayor Jerry. Pixar, March 2026 // I believe these are the main cast [Pixar] //Still contemplating
+- [ ] Hexed. Disney Animation, November 2026 // I don't know the cast [Modern]
+
+Classic-era package films and sequels:
+
+- [ ] Fantasia 2000: the Firebird, the Spring Sprite [Classic or Modern]
+
+Disney Afternoon and 90s shows:
+
+- [ ] Timon & Pumbaa: Quint, Toucan Dan // minor
+- [ ] The Little Mermaid (1992 series): Urchin, Evil Manta [Afternoon, Obscure]
+
+2000s shows:
+
+Modern Disney Channel and Disney+:
+
+Disney Junior (it has the fewest Scarred/Injured characters, so new shows help there too):
+
+- [ ] Ariel: the 2024 Disney Junior series set in Atlantica // I don't know its new characters well enough; check the cast [Junior] //if there are new characters maybe
+- [ ] Sheriff Callie's Wild West: Callie, Peck, Toby [Junior]
+
+## Purposely Ignored
+
+- [ ] Cinderella III: A Twist in Time: Anastasia stays, but no new characters worth it // skip
+- [ ] Atlantis: Milo's Return: no new characters worth it // skip
+- [ ] Jungle Cubs: young Baloo, Bagheera, Shere Khan // same names as the film, so probably skip
+- [ ] Fancy Nancy: Nancy Clancy [Junior]
+- [ ] Little Einsteins: Leo, June, Quincy, Annie, Rocket [Junior]
+- [ ] Spidey and His Amazing Friends: Peter, Gwen, Miles // Marvel; only if Moon Girl makes Marvel fair game [Junior]
+- [ ] Primos: Tater Primo [ModernChannel]
+- [ ] StuGo: Gemma, Ms. Mayhew [ModernChannel]
+- [ ] Win or Lose: Laurie, Coach Dan [Pixar]
+- [ ] Iwájú: Tola, Kole [Modern]
+- [ ] The 7D: Lord Starchbottom, Grim and Hildy Gloom [ModernChannel, Obscure]
+- [ ] The Buzz on Maggie: Maggie Pesky [Channel, Obscure]
 
 ## Not chosen yet
 

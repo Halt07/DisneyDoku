@@ -29,6 +29,8 @@ export const pixarCharacters: DisneyCharacter[] = [
   { name: 'Duke Caboom', traits: [Era.Pixar, Role.Sidekick, Kind.Toy, Special.Sequel, Appearance.White, Gender.Male, Appearance.Hat, Appearance.FacialHair], movie: 'Toy Story 4' },
   { name: 'Ducky', traits: [Era.Pixar, Role.Sidekick, Kind.Toy, Kind.Animal, Special.Sequel, Appearance.Yellow, Gender.Male], movie: 'Toy Story 4' },
   { name: 'Bunny', traits: [Era.Pixar, Role.Sidekick, Kind.Toy, Kind.Animal, Special.Sequel, Appearance.Blue, Appearance.Green, Gender.Male], movie: 'Toy Story 4' },
+  { name: 'Dusty Crophopper', traits: [Era.Pixar, Era.Obscure, Special.Sequel, Role.Hero, Kind.Robot, Special.Fly, Appearance.Orange, Gender.Male], movie: 'Planes' },
+  { name: 'Lilypad', traits: [Era.Pixar, Special.Sequel, Role.Villain, Kind.Robot, Kind.Toy, Special.Tech, Appearance.Green, Gender.Female], movie: 'Toy Story 5' },
   { name: 'Nemo', traits: [Era.Pixar, Era.Popular, Role.Hero, Kind.Animal, Special.Underwater, Special.Siblings, Appearance.Orange, Gender.Male, Appearance.Scarred], movie: 'Finding Nemo' },
   { name: 'Marlin', traits: [Era.Pixar, Era.Popular, Role.Hero, Role.Mentor, Kind.Animal, Special.Underwater, Role.Parent, Appearance.Orange, Gender.Male], movie: 'Finding Nemo' },
   { name: 'Dory', traits: [Era.Pixar, Era.Popular, Role.Heroine, Role.Sidekick, Kind.Animal, Special.Underwater, Special.Musical, Appearance.Blue, Gender.Female], movie: 'Finding Nemo' },
