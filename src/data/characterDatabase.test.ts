@@ -2,6 +2,7 @@
 // Most of these catch mistakes made while adding or editing characters, and name what's wrong.
 import { describe, expect, it } from 'vitest';
 import {
+  adjustForAnswerCount,
   ALIASES,
   ALL_TRAITS,
   characters,
@@ -22,12 +23,13 @@ import {
 } from './characterDatabase';
 import {
   charactersInPlay,
+  countAnswers,
   ERA_FREE_FALLBACK_PUZZLE,
   FALLBACK_PUZZLE,
   generatePuzzle,
   hasDistinctAnswers,
   isPuzzleSolvable,
-  SEEDED_MIN_ANSWERS,
+  MIN_ANSWERS,
   TIME_ERAS,
 } from '../utils/puzzleGenerator';
 import { ALL_ERAS, canExclude, MIN_ERAS } from '../utils/eraSettings';
@@ -100,20 +102,37 @@ describe('trait rankings', () => {
 });
 
 describe('uniqueness scores', () => {
-  it('are between 1 and 78 for every character and pair of its traits', () => {
+  it('are between 1 and 89 for every character and pair of its traits', () => {
     const outOfRange: string[] = [];
     for (const c of characters) {
       for (const t1 of c.traits) {
         for (const t2 of c.traits) {
           if (t1 === t2) continue;
           const score = getUniquenessScore(c.name, t1, t2);
-          if (!Number.isInteger(score) || score < 1 || score > 78) {
+          if (!Number.isInteger(score) || score < 1 || score > 89) {
             outOfRange.push(`${c.name}, ${t1} + ${t2}: ${score}`);
           }
         }
       }
     }
     expect(outOfRange).toEqual([]);
+  });
+
+  it('are higher when fewer answers fit the cell, and barely change when many do', () => {
+    expect([1, 3, 5, 25].map((count) => adjustForAnswerCount(10, count))).toEqual([55, 25, 19, 12]);
+  });
+
+  it('keep the same order whatever the number of answers', () => {
+    for (const count of [1, 2, 5, 50]) {
+      for (let score = 1; score < 78; score++) {
+        expect(adjustForAnswerCount(score + 1, count)).toBeGreaterThanOrEqual(adjustForAnswerCount(score, count));
+      }
+    }
+  });
+
+  it('can count only the answers in play', () => {
+    const score = (count: number) => getUniquenessScore('Mufasa', 'Dies', 'Parent', 1, count);
+    expect(score(1)).toBeGreaterThan(score(20));
   });
 });
 
@@ -138,11 +157,11 @@ describe('answers', () => {
 });
 
 describe('puzzles', () => {
-  it('can always be finished, with nine different characters', () => {
+  it(`can always be finished, with at least ${MIN_ANSWERS} answers in every cell`, () => {
     const unfinishable: string[] = [];
     for (let i = 0; i < 500; i++) {
       const { rowTraits, colTraits } = generatePuzzle();
-      if (!isPuzzleSolvable(rowTraits, colTraits)) {
+      if (!isPuzzleSolvable(rowTraits, colTraits, MIN_ANSWERS)) {
         unfinishable.push(`rows ${rowTraits.join(', ')} | columns ${colTraits.join(', ')}`);
       }
     }
@@ -150,7 +169,7 @@ describe('puzzles', () => {
   });
 
   it('fall back to a puzzle that can be finished, even as a seeded puzzle', () => {
-    expect(isPuzzleSolvable(FALLBACK_PUZZLE.rowTraits, FALLBACK_PUZZLE.colTraits, SEEDED_MIN_ANSWERS)).toBe(true);
+    expect(isPuzzleSolvable(FALLBACK_PUZZLE.rowTraits, FALLBACK_PUZZLE.colTraits, MIN_ANSWERS)).toBe(true);
   });
 
   it('only use known traits', () => {
@@ -173,10 +192,10 @@ describe('seeded puzzles', () => {
     expect(grids.size).toBeGreaterThan(1);
   });
 
-  it(`can be finished, with at least ${SEEDED_MIN_ANSWERS} answers in every cell`, () => {
+  it(`can be finished, with at least ${MIN_ANSWERS} answers in every cell`, () => {
     for (let seed = 20260101; seed < 20260101 + 200; seed++) {
       const { rowTraits, colTraits } = generatePuzzle(seed);
-      expect(isPuzzleSolvable(rowTraits, colTraits, SEEDED_MIN_ANSWERS)).toBe(true);
+      expect(isPuzzleSolvable(rowTraits, colTraits, MIN_ANSWERS)).toBe(true);
     }
   });
 
@@ -224,7 +243,7 @@ describe('puzzles with eras left out', () => {
         const { rowTraits, colTraits, excludedEras } = generatePuzzle(undefined, excluded);
         const traits = [...rowTraits, ...colTraits];
         if (traits.some((t) => excluded.includes(t))) problems.push(`shows a left-out era: ${traits.join(', ')}`);
-        if (!isPuzzleSolvable(rowTraits, colTraits, 1, pool)) problems.push(`unfinishable without ${excluded.join(', ')}`);
+        if (!isPuzzleSolvable(rowTraits, colTraits, MIN_ANSWERS, pool)) problems.push(`unfinishable without ${excluded.join(', ')}`);
         if (excluded.length > 0 && excludedEras?.length !== excluded.length) problems.push('not marked as custom');
       }
     }
@@ -234,7 +253,7 @@ describe('puzzles with eras left out', () => {
   it('fall back to a puzzle with no eras, which works for every choice', () => {
     expect([...ERA_FREE_FALLBACK_PUZZLE.rowTraits, ...ERA_FREE_FALLBACK_PUZZLE.colTraits].filter((t) => ALL_ERAS.includes(t))).toEqual([]);
     const unfinishable = choices.filter((excluded) =>
-      !isPuzzleSolvable(ERA_FREE_FALLBACK_PUZZLE.rowTraits, ERA_FREE_FALLBACK_PUZZLE.colTraits, 1, charactersInPlay(excluded)));
+      !isPuzzleSolvable(ERA_FREE_FALLBACK_PUZZLE.rowTraits, ERA_FREE_FALLBACK_PUZZLE.colTraits, MIN_ANSWERS, charactersInPlay(excluded)));
     expect(unfinishable).toEqual([]);
   });
 
@@ -254,6 +273,38 @@ describe('puzzles with eras left out', () => {
     expect(generatePuzzle(20261214)).toEqual(generatePuzzle(20261214, []));
     expect(generatePuzzle(20261214).excludedEras).toBeUndefined();
     expect(generatePuzzle().excludedEras).toBeUndefined();
+  });
+});
+
+describe('hard puzzles', () => {
+  const excluded = ['Disney Junior', 'Pixar'];
+
+  it('can always be finished, with or without eras left out', () => {
+    for (const eras of [[], excluded]) {
+      const pool = charactersInPlay(eras);
+      for (let i = 0; i < 40; i++) {
+        const { rowTraits, colTraits, hard } = generatePuzzle(undefined, eras, true);
+        expect(isPuzzleSolvable(rowTraits, colTraits, 1, pool)).toBe(true);
+        expect([...rowTraits, ...colTraits].filter((t) => eras.includes(t))).toEqual([]);
+        expect(hard).toBe(true);
+      }
+    }
+  });
+
+  it('have far fewer answers than normal ones', () => {
+    const average = (hard: boolean) => {
+      let total = 0;
+      for (let seed = 1; seed <= 40; seed++) {
+        const { rowTraits, colTraits } = generatePuzzle(seed, [], hard);
+        total += countAnswers(rowTraits, colTraits);
+      }
+      return total / 40;
+    };
+    expect(average(true)).toBeLessThan(average(false) / 2);
+  });
+
+  it('are only marked hard in hard mode', () => {
+    expect(generatePuzzle().hard).toBeUndefined();
   });
 });
 

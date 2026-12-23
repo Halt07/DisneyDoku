@@ -10,6 +10,7 @@ export interface PuzzleGrid {
   puzzleId: number;
   seed?: number; // set when the puzzle came from a seed, which also seeds its uniqueness scores
   excludedEras?: string[]; // set when the player left some eras out (random puzzles only)
+  hard?: boolean; // set when it was made in hard mode (random puzzles only)
 }
 
 // Get traits from different categories to ensure variety
@@ -84,6 +85,21 @@ export function charactersInPlay(excludedEras: readonly string[] = []): DisneyCh
   return characters.filter((c) => c.traits.some((t) => TIME_ERAS.includes(t) && !excludedEras.includes(t)));
 }
 
+// The characters that fit a cell. Pass a pool to only count those characters.
+export function answersFor(rowTrait: string, colTrait: string, pool?: readonly DisneyCharacter[]): DisneyCharacter[] {
+  return pool
+    ? pool.filter((c) => c.traits.includes(rowTrait) && c.traits.includes(colTrait))
+    : findCharactersByTraits(rowTrait, colTrait);
+}
+
+// How many answers a grid's cells have, added up
+export function countAnswers(rowTraits: string[], colTraits: string[], pool?: readonly DisneyCharacter[]): number {
+  return rowTraits.reduce(
+    (sum, row) => sum + colTraits.reduce((rowSum, col) => rowSum + answersFor(row, col, pool).length, 0),
+    0,
+  );
+}
+
 // Check if a puzzle is solvable: every cell has at least minAnswers answers, and the cells can be
 // filled with nine different characters. Pass a pool to only count those characters.
 export function isPuzzleSolvable(
@@ -92,17 +108,14 @@ export function isPuzzleSolvable(
   minAnswers = 1,
   pool?: readonly DisneyCharacter[],
 ): boolean {
-  const answersFor = (a: string, b: string) => pool
-    ? pool.filter((c) => c.traits.includes(a) && c.traits.includes(b))
-    : findCharactersByTraits(a, b);
   const options = rowTraits.flatMap((rowTrait) =>
-    colTraits.map((colTrait) => answersFor(rowTrait, colTrait).map((c) => c.name)),
+    colTraits.map((colTrait) => answersFor(rowTrait, colTrait, pool).map((c) => c.name)),
   );
   return options.every((answers) => answers.length >= minAnswers) && hasDistinctAnswers(options);
 }
 
-// Seeded (daily) puzzles are shared by everyone and played once, so none of their cells is that narrow
-export const SEEDED_MIN_ANSWERS = 5;
+// The fewest answers a cell can have, except in hard mode, where one is enough
+export const MIN_ANSWERS = 5;
 
 // Used if no try finds a solvable puzzle
 export const FALLBACK_PUZZLE = {
@@ -116,47 +129,50 @@ export const ERA_FREE_FALLBACK_PUZZLE = {
   colTraits: ['Human', 'Animal', 'Male'],
 };
 
+// How many solvable grids hard mode compares before keeping the one with the fewest answers
+const HARD_CANDIDATES = 30;
+
+const MAX_ATTEMPTS = 500;
+
 // Generate a valid puzzle. The same seed always gives the same puzzle (for the same character data);
 // without one it's random. For a daily puzzle: generatePuzzle(dailySeed()).
 // excludedEras leaves those eras out of the grid, and only counts characters still in play
 // (see charactersInPlay) when checking each cell has answers.
-export function generatePuzzle(seed?: number, excludedEras: readonly string[] = []): PuzzleGrid {
+// hard looks for a grid with few answers in total, where a cell may have as few as one.
+export function generatePuzzle(seed?: number, excludedEras: readonly string[] = [], hard = false): PuzzleGrid {
   const random = randomFor(seed);
   const custom = excludedEras.length > 0;
   const pool = custom ? charactersInPlay(excludedEras) : undefined;
-  const extra = custom ? { excludedEras: [...excludedEras] } : {};
-  const minAnswers = seed === undefined ? 1 : SEEDED_MIN_ANSWERS;
-  let attempts = 0;
-  const maxAttempts = seed === undefined ? 100 : 500; // the stricter seeded check rejects more grids
-  
-  while (attempts < maxAttempts) {
-    attempts++;
-    
+  const minAnswers = hard ? 1 : MIN_ANSWERS;
+  const candidatesWanted = hard ? HARD_CANDIDATES : 1;
+  let best: { rowTraits: string[]; colTraits: string[] } | undefined;
+  let fewestAnswers = Infinity;
+  let candidates = 0;
+
+  for (let attempt = 0; attempt < MAX_ATTEMPTS && candidates < candidatesWanted; attempt++) {
     // Get 6 traits (3 for rows, 3 for columns)
     const allTraits = getTraitsFromDifferentCategories(6, random, excludedEras);
     const rowTraits = allTraits.slice(0, 3);
     const colTraits = allTraits.slice(3, 6);
-    
-    // Check if puzzle is solvable
-    if (isPuzzleSolvable(rowTraits, colTraits, minAnswers, pool)) {
-      return {
-        rowTraits,
-        colTraits,
-        puzzleId: seed ?? Date.now(),
-        seed,
-        ...extra,
-      };
+    if (!isPuzzleSolvable(rowTraits, colTraits, minAnswers, pool)) continue;
+
+    candidates++;
+    const total = hard ? countAnswers(rowTraits, colTraits, pool) : 0;
+    if (total < fewestAnswers) {
+      best = { rowTraits, colTraits };
+      fewestAnswers = total;
     }
   }
-  
+
   // Fallback to a known good puzzle if generation fails
-  const fallback = custom ? ERA_FREE_FALLBACK_PUZZLE : FALLBACK_PUZZLE;
+  const { rowTraits, colTraits } = best ?? (custom ? ERA_FREE_FALLBACK_PUZZLE : FALLBACK_PUZZLE);
   return {
-    rowTraits: fallback.rowTraits,
-    colTraits: fallback.colTraits,
+    rowTraits,
+    colTraits,
     puzzleId: seed ?? Date.now(),
     seed,
-    ...extra,
+    ...(custom ? { excludedEras: [...excludedEras] } : {}),
+    ...(hard ? { hard } : {}),
   };
 }
 
@@ -202,6 +218,7 @@ export function formatShareResults(
   
   result += `\nUniqueness: ${100 - avgScore}%`;
   if (grid.excludedEras?.length) result += ' (custom eras)';
+  if (grid.hard) result += ' (hard mode)';
   result += '\n\nPlay at halt07.github.io/DisneyDoku';
   
   return result;

@@ -2,7 +2,7 @@
 import { DisneyCharacter, Appearance, Era, Gender, Kind, Role, Special } from '../traits';
 
 export const renaissanceCharacters: DisneyCharacter[] = [
-  { name: 'Ariel', traits: [Era.Renaissance, Era.Popular, Special.Silent, Role.Heroine, Role.Parent, Special.Transforms, Kind.Near, Role.Royalty, Special.Musical, Special.Underwater, Appearance.Red, Appearance.Purple, Special.Siblings, Gender.Female], movie: 'The Little Mermaid' },
+  { name: 'Ariel', traits: [Era.Renaissance, Era.Popular, Special.Silent, Role.Heroine, Role.Parent, Special.Transforms, Kind.Near, Role.Royalty, Special.Musical, Special.Underwater, Appearance.Red, Appearance.Pink, Appearance.Purple, Special.Siblings, Gender.Female], movie: 'The Little Mermaid' },
   { name: 'Prince Eric', traits: [Era.Renaissance, Era.Popular, Role.Hero, Kind.Human, Role.Royalty, Special.Musical, Appearance.White, Gender.Male, Role.Parent], movie: 'The Little Mermaid' },
   { name: 'Ursula', traits: [Era.Renaissance, Era.Popular, Role.Villain, Special.Transforms, Kind.Near, Kind.Magical, Special.Underwater, Special.Powers, Special.Siblings, Special.Musical, Appearance.Purple, Appearance.Black, Gender.Female, Special.Dies, Special.Disguise], movie: 'The Little Mermaid' },
   { name: 'Flotsam', traits: [Role.Villain, Role.Sidekick, Kind.Animal, Special.Underwater, Appearance.Blue, Gender.Male, Era.Renaissance, Era.Popular, Special.Siblings, Special.Dies], movie: 'The Little Mermaid' },

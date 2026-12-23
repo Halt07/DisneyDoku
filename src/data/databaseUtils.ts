@@ -204,13 +204,27 @@ function getCharacterPercentileForTrait(list: string[], character: string, weigh
   return ((list.indexOf(character) + 1) / lowRangeLength) * weight
 }
 
-// With a seed (a seeded puzzle's), the small random spread is the same for everyone who gives this answer
-export function getUniquenessScore(characterName: string, trait1: string, trait2: string, seed?: number): number{
+// Raises a score when few answers fit the cell, since players can't spread out over answers that don't exist.
+// The lowest possible score is 50 / answerCount (so 50 for an only answer), and the rest squeeze in above it in
+// the same order. Cells with many answers barely change.
+export function adjustForAnswerCount(score: number, answerCount: number): number {
+  const floor = 40 / Math.max(1, answerCount)
+  return Math.round(floor + score * (1 - floor / 100))
+}
+
+// With a seed (a seeded puzzle's), the small random spread is the same for everyone who gives this answer.
+// answerCount is how many answers the cell has; pass it when only some characters are in play.
+export function getUniquenessScore(
+  characterName: string,
+  trait1: string,
+  trait2: string,
+  seed?: number,
+  answerCount = findCharactersByTraits(trait1, trait2).length,
+): number{
   const random = randomFor(seed === undefined ? undefined : hashSeed(`${seed}|${characterName}|${trait1}|${trait2}`))
   const one = getCharacterPercentileForTrait(TRAIT_RANKINGS[trait1].characters, characterName, TRAIT_RANKINGS[trait1].weight)
   const two = getCharacterPercentileForTrait(TRAIT_RANKINGS[trait2].characters, characterName, TRAIT_RANKINGS[trait2].weight)
   const base = Math.floor(Math.min(one, two) * 75) +1
-  if(base < 3)
-    return base + Math.floor(random() * 5)
-  return base + Math.floor(random() * 5) - 2
-  }
+  const spread = Math.floor(random() * 5) - (base < 3 ? 0 : 2)
+  return adjustForAnswerCount(base + spread, answerCount)
+}

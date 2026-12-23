@@ -14,10 +14,11 @@ import {
   getUniquenessScore,
   findCharactersByTraits 
 } from '../data/characterDatabase';
-import { generatePuzzle, PuzzleGrid, formatShareResults } from '../utils/puzzleGenerator';
+import { answersFor, charactersInPlay, generatePuzzle, PuzzleGrid, formatShareResults } from '../utils/puzzleGenerator';
 import { dailySeed, dailySeedLabel } from '../utils/random';
 import { getDailyResult, saveDailyResult } from '../utils/dailyPuzzle';
 import { ALL_ERAS, getExcludedEras, saveExcludedEras } from '../utils/eraSettings';
+import { getHardMode, saveHardMode } from '../utils/hardMode';
 import { supabase } from '../lib/supabase';
 
 interface CellState {
@@ -34,7 +35,9 @@ interface DisneyGridProps {
 export const DisneyGrid: React.FC<DisneyGridProps> = ({ onShowHelp }) => {
   // Eras the player left out of random puzzles (saved in this browser)
   const [excludedEras, setExcludedEras] = useState<string[]>(getExcludedEras);
-  const [puzzle, setPuzzle] = useState<PuzzleGrid>(() => generatePuzzle(undefined, excludedEras));
+  // Whether random puzzles are hard ones (saved in this browser)
+  const [hardMode, setHardMode] = useState<boolean>(getHardMode);
+  const [puzzle, setPuzzle] = useState<PuzzleGrid>(() => generatePuzzle(undefined, excludedEras, hardMode));
   const [cells, setCells] = useState<CellState[]>(() => 
     Array(9).fill(null).map(() => ({ character: null, isCorrect: null, uniquenessScore: null }))
   );
@@ -104,11 +107,13 @@ export const DisneyGrid: React.FC<DisneyGridProps> = ({ onShowHelp }) => {
 
     const isValid = validateCharacter(character, rowTrait, colTrait);
 
+    const answerCount = answersFor(rowTrait, colTrait, charactersInPlay(puzzle.excludedEras)).length;
+
     const newCells = [...cells];
     newCells[selectedCell] = {
       character,
       isCorrect: isValid,
-      uniquenessScore: isValid ? getUniquenessScore(character.name, rowTrait, colTrait, puzzle.seed) : null
+      uniquenessScore: isValid ? getUniquenessScore(character.name, rowTrait, colTrait, puzzle.seed, answerCount) : null
     };
     setCells(newCells);
 
@@ -142,13 +147,20 @@ export const DisneyGrid: React.FC<DisneyGridProps> = ({ onShowHelp }) => {
     setHasSubmittedScore(false);
   };
 
-  const handleNewPuzzle = () => startPuzzle(generatePuzzle(undefined, excludedEras));
+  const handleNewPuzzle = () => startPuzzle(generatePuzzle(undefined, excludedEras, hardMode));
 
   const handleSaveEras = (next: string[]) => {
     saveExcludedEras(next);
     setExcludedEras(next);
     setShowEraSettings(false);
-    startPuzzle(generatePuzzle(undefined, next));
+    startPuzzle(generatePuzzle(undefined, next, hardMode));
+  };
+
+  const handleToggleHardMode = () => {
+    const next = !hardMode;
+    saveHardMode(next);
+    setHardMode(next);
+    startPuzzle(generatePuzzle(undefined, excludedEras, next));
   };
 
   // Today's puzzle, the same for everyone; only once a day per browser
@@ -260,6 +272,22 @@ export const DisneyGrid: React.FC<DisneyGridProps> = ({ onShowHelp }) => {
             )}
           </button>
           <button
+            onClick={handleToggleHardMode}
+            aria-pressed={hardMode}
+            title="Random puzzles with fewer possible answers. Switching starts a new puzzle."
+            className={`flex items-center gap-2 px-4 py-2 border-2 rounded-xl font-semibold
+                       transition-all duration-200 shadow-sm ${
+                         hardMode
+                           ? 'bg-red-600 border-red-600 text-white hover:bg-red-700 hover:border-red-700'
+                           : 'bg-white border-red-200 text-red-700 hover:bg-red-50 hover:border-red-300'
+                       }`}
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            Hard Mode: {hardMode ? 'On' : 'Off'}
+          </button>
+          <button
             onClick={handleDailyPuzzle}
             className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-pink-200 
                        rounded-xl font-semibold text-pink-700 hover:bg-pink-50 
@@ -334,6 +362,14 @@ export const DisneyGrid: React.FC<DisneyGridProps> = ({ onShowHelp }) => {
         <div className="mb-4 flex justify-center">
           <span className="px-4 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">
             Custom eras · {ALL_ERAS.length - puzzle.excludedEras!.length} of {ALL_ERAS.length} included
+          </span>
+        </div>
+      )}
+
+      {puzzle.hard && (
+        <div className="mb-4 flex justify-center">
+          <span className="px-4 py-1 bg-red-100 text-red-700 rounded-full text-sm font-semibold">
+            Hard puzzle · fewer answers, some cells may have only one
           </span>
         </div>
       )}

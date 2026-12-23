@@ -5,6 +5,7 @@ import { HowToPlayExample } from './HowToPlayExample';
 import { characters, TRAIT_CATEGORIES } from '../data/characterDatabase';
 import { EXAMPLE_CELLS, EXAMPLE_COLS, EXAMPLE_GUESS, EXAMPLE_ROWS } from '../data/howToPlay';
 import { MAX_GUESSES } from '../utils/game';
+import { MIN_ANSWERS } from '../utils/puzzleGenerator';
 
 const findCharacter = (name: string) => characters.find((c) => c.name === name);
 const nameOf = (index: number) => {
@@ -131,6 +132,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
           </h3>
           <p className="text-gray-700 mb-3">
             Each correct answer shows a percentage - the lower the percentage, the more unique your answer!
+            Cells with only a few possible answers can't score as low, since there are fewer picks to go around.
           </p>
           <div className="grid grid-cols-2 gap-2">
             <div className="flex items-center gap-2 p-2 bg-purple-100 rounded-lg">
@@ -152,10 +154,22 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
           </div>
         </section>
 
-        {/* Trait Categories */}
+        {/* Hard Mode */}
         <section>
           <h3 className="text-lg font-bold text-purple-800 mb-2 flex items-center gap-2">
             <span className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">4</span>
+            Hard Mode
+          </h3>
+          <p className="text-gray-700">
+            Normal puzzles have at least {MIN_ANSWERS} possible answers for every cell. Hard Mode picks random puzzles with
+            far fewer, and a cell may have only one. The daily puzzle isn't affected.
+          </p>
+        </section>
+
+        {/* Trait Categories */}
+        <section>
+          <h3 className="text-lg font-bold text-purple-800 mb-2 flex items-center gap-2">
+            <span className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">5</span>
             Trait Categories
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
