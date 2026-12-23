@@ -24,10 +24,8 @@ Checked lines are the ones I think matter most; unchecked are optional. Era in b
 
 Recent releases (my information on 2026 films is thin, so check these):
 
-
 Classic-era package films and sequels:
 
-- [ ] Fantasia 2000: the Firebird, the Spring Sprite [Classic or Modern]
 
 Disney Afternoon and 90s shows:
 

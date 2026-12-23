@@ -178,4 +178,6 @@ export const ALIASES: Record<string, string[]> = {
   'Will Vandom': ['Wilhelmina Vandom'],
   'King George': ['Mammal King'],
   'Dr. Sam': ['Samantha Emily Fairfax'],
+  'Tin Soldier': ['Toy Soldier'],
+  'Music Box Ballerina': ['Music Box Dancer'],
 };

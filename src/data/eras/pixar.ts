@@ -14,6 +14,7 @@ export const pixarCharacters: DisneyCharacter[] = [
   { name: 'Slinky Dog', traits: [Era.Pixar, Era.Popular, Role.Sidekick, Kind.Toy, Kind.Animal, Appearance.Brown, Gender.Male], movie: 'Toy Story' },
   { name: 'Mr. Potato Head', traits: [Era.Pixar, Era.Popular, Role.Sidekick, Kind.Toy, Role.Parent, Appearance.Brown, Gender.Male, Appearance.Hat, Appearance.FacialHair], movie: 'Toy Story' },
   { name: 'Aliens (Little Green Men)', traits: [Era.Pixar, Era.Popular, Role.Sidekick, Kind.Toy, Appearance.Green, Gender.Male, Kind.Alien], movie: 'Toy Story' },
+  { name: 'Sketch', traits: [Era.Pixar, Era.Popular, Role.Sidekick, Kind.Toy, Special.Silent, Appearance.Red, Gender.Male, Special.Weapon], movie: 'Toy Story' },
   { name: 'Andy', traits: [Era.Pixar, Era.Popular, Role.Sidekick, Kind.Human, Special.Siblings, Appearance.Blue, Appearance.Brown, Gender.Male], movie: 'Toy Story' },
   { name: 'Mrs. Potato Head', traits: [Era.Pixar, Era.Popular, Role.Sidekick, Kind.Toy, Role.Parent, Appearance.Brown, Gender.Female, Special.Sequel, Appearance.Glasses], movie: 'Toy Story 2' },
   { name: 'Emperor Zurg', traits: [Era.Pixar, Era.Popular, Role.Villain, Kind.Toy, Appearance.Purple, Appearance.Armor, Special.Tech, Special.Sequel, Gender.Male, Special.Weapon, Role.Parent, Kind.Alien], movie: 'Toy Story 2' },
