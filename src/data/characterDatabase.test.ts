@@ -102,14 +102,14 @@ describe('trait rankings', () => {
 });
 
 describe('uniqueness scores', () => {
-  it('are between 1 and 89 for every character and pair of its traits', () => {
+  it('are between 1 and 87 for every character and pair of its traits', () => {
     const outOfRange: string[] = [];
     for (const c of characters) {
       for (const t1 of c.traits) {
         for (const t2 of c.traits) {
           if (t1 === t2) continue;
           const score = getUniquenessScore(c.name, t1, t2);
-          if (!Number.isInteger(score) || score < 1 || score > 89) {
+          if (!Number.isInteger(score) || score < 1 || score > 87) {
             outOfRange.push(`${c.name}, ${t1} + ${t2}: ${score}`);
           }
         }
@@ -119,7 +119,7 @@ describe('uniqueness scores', () => {
   });
 
   it('are higher when fewer answers fit the cell, and barely change when many do', () => {
-    expect([1, 3, 5, 25].map((count) => adjustForAnswerCount(10, count))).toEqual([55, 25, 19, 12]);
+    expect([1, 3, 5, 25].map((count) => adjustForAnswerCount(10, count))).toEqual([46, 22, 17, 11]);
   });
 
   it('keep the same order whatever the number of answers', () => {

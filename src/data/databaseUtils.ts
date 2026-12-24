@@ -205,7 +205,7 @@ function getCharacterPercentileForTrait(list: string[], character: string, weigh
 }
 
 // Raises a score when few answers fit the cell, since players can't spread out over answers that don't exist.
-// The lowest possible score is 50 / answerCount (so 50 for an only answer), and the rest squeeze in above it in
+// The lowest possible score is 40 / answerCount (so 40 for an only answer), and the rest squeeze in above it in
 // the same order. Cells with many answers barely change.
 export function adjustForAnswerCount(score: number, answerCount: number): number {
   const floor = 40 / Math.max(1, answerCount)
